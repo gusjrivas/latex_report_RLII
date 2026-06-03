@@ -1,0 +1,106 @@
+
+\documentclass[12pt,a4paper,oneside]{report}
+
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+\usepackage{newtxtext,newtxmath}
+
+\usepackage{geometry}
+\geometry{
+left=2.5cm,
+right=2.5cm,
+top=2.5cm,
+bottom=2.5cm
+}
+
+\usepackage{setspace}
+\onehalfspacing
+
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+
+\usepackage{listings}
+\usepackage{xcolor}
+
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink]{cleveref}
+
+\usepackage[
+backend=biber,
+style=apa,
+sorting=nyt
+]{biblatex}
+
+\addbibresource{referencias.bib}
+
+\begin{document}
+
+% Portada
+
+\begin{titlepage}
+
+\centering
+
+{\Large Universidad de Buenos Aires}\\[0.5cm]
+
+{\Large Maestría en Inteligencia Artificial}\\[2cm]
+
+{\Huge Trabajo Práctico Final}\\[0.5cm]
+
+{\Large Aprendizaje por Refuerzo II}\\[2cm]
+
+{\LARGE Control Adaptativo de Tráfico mediante PPO-GAE, A2C y Curriculum Learning}\\[2cm]
+
+\begin{flushleft}
+Autores:\\
+Jorge Cuenca\\
+Fabian Sarmiento\\
+Gustavo Rivas
+
+\vspace{1cm}
+
+Docente:\\
+Esp. Ing. Miguel Augusto Azar
+
+\vspace{1cm}
+
+Fecha:\\
+Abril 2026
+\end{flushleft}
+
+\vfill
+
+\end{titlepage}
+
+\pagenumbering{roman}
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\newpage
+
+\pagenumbering{arabic}
+
+\input{chapters/01_resumen.tex}
+\input{chapters/02_problema.tex}
+\input{chapters/03_algoritmos.tex}
+\input{chapters/04_experimentos.tex}
+\input{chapters/05_resultados.tex}
+\input{chapters/06_inconvenientes.tex}
+\input{chapters/07_arquitectura.tex}
+\input{chapters/08_conclusiones.tex}
+\input{chapters/09_referencias.tex}
+
+\printbibliography
+
+\end{document}

@@ -1,0 +1,80 @@
+\chapter{Inconvenientes Encontrados y Soluciones}
+
+\subsection{6.1 Inestabilidad de A2C en Espacio de Acción de Alta Dimensión}\label{inestabilidad-de-a2c-en-espacio-de-acciuxf3n-de-alta-dimensiuxf3n}
+
+Inconveniente: El baseline A2C diverge en el entorno 4×4 con espacio MultiDiscrete({[}4{]}×16). La ausencia de clipping permite actualizaciones de política arbitrariamente grandes, generando colapsos donde todas las distribuciones del actor convergen prematuramente a distribuciones deterministas subóptimas. Esto explica el std = 303.62 en evaluación final.
+
+Solución: El mecanismo de PPO clipping (ε = 0.2) junto con el decaimiento de entropía (0.05→0.01) resuelve el problema. Adicionalmente, se implementó PPO-style value function clipping para prevenir actualizaciones destructivas también en el crítico:
+
+\begin{quote}
+\# VF Clipping PPO-style (Mejora A2 de la versión v2)\\
+values\_clipped = values\_old + torch.clamp(\\
+values - values\_old, -self.clip\_range\_vf, self.clip\_range\_vf\\
+)\\
+loss\_vf1 = F.mse\_loss(values, returns)\\
+loss\_vf2 = F.mse\_loss(values\_clipped, returns)\\
+loss\_vf = torch.max(loss\_vf1, loss\_vf2).mean()
+\end{quote}
+
+\subsection{6.2 Cold-Start Problem con Demanda de Tráfico Completa}\label{cold-start-problem-con-demanda-de-truxe1fico-completa}
+
+Inconveniente: Iniciar el entrenamiento directamente con demanda al 100\% generó lentitud de convergencia. El agente no descubrió señales de recompensa positiva lo suficientemente rápido al comienzo del entrenamiento, quedando atrapado en regiones de baja recompensa.
+
+Solución: Se implementó Curriculum Learning en 3 etapas (30\%→60\%→100\% de demanda) mediante la clase CurriculumScheduler (utils/curriculum.py). La demanda baja en la Fase 1 produce episodios con colas cortas y señales de recompensa más informativas, acelerando el aprendizaje inicial:
+
+\begin{quote}
+class CurriculumScheduler:\\
+stages = {[}\\
+(0.30, 150, -5.5), \# 30\% demanda, 150 updates, umbral -5.5\\
+(0.60, 150, -3.5), \# 60\% demanda, 150 updates, umbral -3.5\\
+(1.00, None, None), \# 100\% demanda, updates restantes\\
+{]}\\
+\strut \\
+def step(self, avg\_reward):\\
+if self.current\_stage \textless{} len(self.stages) - 1:\\
+\_, \_, threshold = self.stages{[}self.current\_stage{]}\\
+if avg\_reward \textgreater{} threshold: \# mejora suficiente\\
+self.current\_stage += 1\\
+return self.stages{[}self.current\_stage{]}{[}0{]} \# retorna demanda actual
+\end{quote}
+
+\subsection{6.3 Normalización Incorrecta del Reward (Bug F1/F2/F3 en v2)}\label{normalizaciuxf3n-incorrecta-del-reward-bug-f1f2f3-en-v2}
+
+Inconveniente: La primera versión de PPO (ppo\_v1) presentaba tres bugs relacionados con la normalización de recompensas:
+
+\begin{itemize}
+\item
+  F1: RunningMeanStd no se restauraba correctamente desde checkpoints --- se reiniciaba con estadísticas vacías al resumir el entrenamiento, desestabilizando el normalizado.
+\item
+  F2: El reward normalizado (interno) se usaba para trackear el progreso del entrenamiento en lugar del reward crudo del episodio, haciendo imposible comparar runs.
+\item
+  F3: La lógica de "mejor modelo" comparaba con -inf, produciendo falsos positivos cuando el reward normalizado era exactamente 0.0 en los primeros pasos del warmup.
+\end{itemize}
+
+Solución (ppo\_v2 fixed): Se persistieron las estadísticas del RunningMeanStd junto con el modelo en checkpoints. Se separó el tracking del reward crudo del normalizado. La condición del mejor modelo se cambió a avg\_r \textless{} 0 para garantizar rewards negativos reales:
+
+\begin{quote}
+\# Fix F3: best-model gate\\
+if avg\_raw\_reward \textless{} best\_reward and avg\_raw\_reward \textless{} 0:\\
+best\_reward = avg\_raw\_reward\\
+save\_checkpoint(model, running\_stats, update\_step)
+\end{quote}
+
+\subsection{6.4 Acción MultiDiscrete y Compatibilidad con VecEnv}\label{acciuxf3n-multidiscrete-y-compatibilidad-con-vecenv}
+
+Inconveniente: La combinación de MultiDiscrete({[}4{]}×16) con SyncVectorEnv de Gymnasium requirió cuidado especial en la forma de las acciones. Las acciones devueltas por el actor tienen forma (n\_envs, 16); sin el reshape correcto, la vectorización emite excepciones de dimensión.
+
+Solución: Se estandarizó el manejo de acciones en el RolloutBuffer para almacenarlas siempre como (T, N, 16) y se aplanaron correctamente antes del paso por los entornos vectorizados:
+
+\begin{quote}
+\# Acción: shape (n\_envs, 16) requerida por MultiDiscrete vectorizado\\
+actions\_np = torch.stack({[}dist.sample() for dist in dists{]}, dim=-1) \# (N, 16)\\
+obs\_next, rewards, dones, \_, \_ = vec\_env.step(actions\_np.cpu().numpy())
+\end{quote}
+
+\subsection{6.5 Dependencia Opcional de SUMO}\label{dependencia-opcional-de-sumo}
+
+Inconveniente: El planteamiento inicial consideraba integrar el simulador SUMO para mayor realismo. SUMO requiere instalación de binarios del sistema y sumo-rl, con alta variabilidad entre plataformas.
+
+Solución: Se implementó el entorno MultiIntersectionEnv como puro Python sin dependencia de SUMO, con una dinámica de Poisson suficientemente realista para demostrar las diferencias algorítmicas. Se incluyó un adaptador opcional sumo\_adapter.py que funciona como drop-in replacement si SUMO está disponible, sin modificar el resto del código.
+

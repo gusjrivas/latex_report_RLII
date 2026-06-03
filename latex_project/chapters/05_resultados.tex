@@ -1,0 +1,121 @@
+\chapter{Resultados y Gráficos de Entrenamiento}
+
+\subsection{5.1 Curvas de Entrenamiento --- PPO-GAE (6 métricas)}\label{curvas-de-entrenamiento-ppo-gae-6-muxe9tricas}
+
+Los gráficos de entrenamiento PPO-GAE muestran la evolución de seis métricas simultáneas a lo largo de 500 iteraciones de actualización:
+
+\includegraphics[width=5.8in,height=4.26629in]{figures/image6.png}
+
+\emph{Figura 1: Curvas de entrenamiento PPO-GAE --- Policy Loss, Value Loss, Entropía, KL Divergence, Explained Variance, Reward por update}
+
+Descripción de las curvas observadas:
+
+\begin{itemize}
+\item
+  Policy Loss: desciende progresivamente a lo largo del entrenamiento, con oscilaciones contenidas por el clipping PPO (ε=0.2).
+\item
+  Value Loss: disminuye indicando que el crítico mejora su estimación de V(s); la curva se estabiliza alrededor del update 300.
+\item
+  Entropía: decae linealmente de 0.05 a 0.01, siguiendo el schedule programado. Exploración alta en las primeras etapas, explotación creciente al final.
+\item
+  KL Divergence: se mantiene por debajo del umbral de 0.02 en la mayoría de las épocas; cuando supera el threshold, el early stopping aborta la epoch.
+\item
+  Explained Variance: aumenta positivamente, indicando que el crítico explica una fracción creciente de la varianza en los retornos observados.
+\item
+  Reward episódico: mejora sostenida desde valores iniciales muy negativos hasta converger cerca de -534 (media sobre 500 updates finales).
+\end{itemize}
+
+\subsection{5.2 Curvas de Entrenamiento --- A2C (Baseline, Fase 2)}\label{curvas-de-entrenamiento-a2c-baseline-fase-2}
+
+\includegraphics[width=5.8in,height=2.95724in]{figures/image5.png}
+
+\emph{Figura 2: Curvas de entrenamiento A2C --- Policy Loss, Value Loss, Entropía, Reward por update}
+
+Las curvas de A2C muestran alta varianza en el reward episódico (std = 303.62) y ausencia de convergencia estable, lo que contrasta con la estabilidad de PPO-GAE (std = 5.32). Esta diferencia empírica válida la necesidad de las 8 mejoras algorítmicas implementadas en PPO-GAE.
+
+\subsection{5.3 Comparación A2C vs PPO-GAE}\label{comparaciuxf3n-a2c-vs-ppo-gae}
+
+\includegraphics[width=5.8in,height=2.0595in]{figures/image3.png}
+
+\emph{Figura 3: Comparación directa de curvas de entrenamiento A2C vs PPO-GAE}
+
+\subsection{5.4 Comparación contra Controladores de Referencia (Fase 4)}\label{comparaciuxf3n-contra-controladores-de-referencia-fase-4}
+
+La evaluación final compara PPO-GAE contra cinco controladores en 5 semillas × 20 episodios de evaluación:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2100}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1900}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2100}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1700}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Controlador}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Reward Medio}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Desv. Estándar}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Cola Media}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Tiempo Espera}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Random Policy & -925.54 & 19.37 & 1.0154 & 2.7012 \\
+Fixed-Time & -1008.83 & 12.85 & 1.1160 & 2.8513 \\
+Actuated & -1879.52 & 10.27 & 1.9246 & 6.8586 \\
+A2C (Fase 2) & -2539.90 & 303.62 & 1.9508 & 15.7683 \\
+PPO-GAE (v2 fixed) & -534.55 & 5.32 & 0.6162 & 1.2619 \\
+\end{longtable}
+
+\includegraphics[width=5.5in,height=2.47028in]{figures/image1.png}
+
+\emph{Figura 4: Comparación de reward medio con barras de error (5 controladores)}
+
+\includegraphics[width=5.5in,height=2.47028in]{figures/image2.png}
+
+\emph{Figura 5: Comparación de longitud media de colas vehiculares}
+
+Análisis de resultados:
+
+\begin{itemize}
+\item
+  PPO-GAE es el único agente RL entrenado que supera a todas las heurísticas (1.73× mejor que Random, 2.42× mejor que Fixed-Time, 3.52× mejor que Actuated).
+\item
+  PPO-GAE reduce la longitud de colas en un 77.4\% respecto al controlador Actuated (0.6162 vs 1.9246).
+\item
+  A2C falla en este problema: su reward medio de -2539.90 es peor que Random, lo que indica inestabilidad de optimización y no una falla de capacidad del modelo.
+\item
+  La estabilidad de PPO-GAE es notable: std = 5.32 frente a 303.62 de A2C, evidenciando el efecto estabilizador del clipping y el normalizado de recompensas.
+\end{itemize}
+
+\subsection{5.5 Distribución multi-semilla PPO-GAE}\label{distribuciuxf3n-multi-semilla-ppo-gae}
+
+\includegraphics[width=5.2in,height=2.55169in]{figures/image4.png}
+
+\emph{Figura 6: Distribución del reward de PPO-GAE sobre 5 semillas × 20 episodios}
+
+\subsection{5.6 Comparación Dinámica Paso a Paso (Fase 4)}\label{comparaciuxf3n-dinuxe1mica-paso-a-paso-fase-4}
+
+Además de las métricas agregadas presentadas en la sección 5.4, el notebook genera comparaciones dinámicas paso a paso de las cinco políticas sobre un mismo episodio de evaluación (seed=777, 120 pasos). Esta comparación es importante porque las métricas agregadas pueden ocultar fenómenos dinámicos: dos políticas con recompensa similar pueden mostrar perfiles de cola muy distintos o cambios de fase más bruscos.
+
+Se comparan tres métricas en función del paso del episodio: cola media (congestión instantánea), espera media (acumulación de demora) y recompensa acumulada (desempeño global). Las cinco políticas evaluadas son: aleatoria, tiempo fijo, actuada por colas, A2C y PPO-GAE.
+
+\emph{Figura 7: Comparación dinámica paso a paso --- cola media, espera media y recompensa acumulada por paso de episodio para las cinco políticas}
+
+El notebook también genera animaciones HTML comparativas de las tres políticas principales sobre el mismo episodio: política aleatoria (antes del entrenamiento), agente A2C entrenado y agente PPO-GAE entrenado. Las animaciones muestran luces verdes y rojas por fase, barras de cola relativa por dirección, recompensa acumulada, cola media, espera media y porcentaje de intersecciones que cambiaron de fase en cada paso.
+
+\subsection{5.7 Interpretación de la Política Aprendida}\label{interpretaciuxf3n-de-la-poluxedtica-aprendida}
+
+Para evitar que el trabajo quede como una caja negra, el notebook incluye una sección de interpretación de decisiones que compara, para un mismo estado del entorno, cuál es la dirección con mayor cola en cada intersección, qué fase elige A2C y qué fase elige PPO-GAE. El estado de análisis se genera avanzando 20 pasos con una política actuada para obtener colas más representativas.
+
+Este análisis permite responder si el agente aprendió una regla simple como ``dar verde a la dirección más congestionada'', o si sus decisiones consideran efectos futuros, costos de cambio de fase y coordinación global entre intersecciones adyacentes. Los valores estimados por el crítico (V(s)) de ambos agentes para el mismo estado permiten también comparar la calidad de sus estimaciones de valor.
+
+\emph{Figura 8: Mapa de calor comparativo --- dirección con mayor cola vs fase elegida por A2C vs fase elegida por PPO-GAE para las 16 intersecciones (guardado en results/interpretacion\_politica.png)}
+
+\includegraphics[width=6.5in,height=3.12917in]{figures/image10.png}
+

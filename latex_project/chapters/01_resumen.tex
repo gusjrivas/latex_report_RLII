@@ -1,0 +1,31 @@
+\chapter{Resumen Ejecutivo}
+
+El presente trabajo corresponde al Trabajo Práctico Final de la materia Aprendizaje por Refuerzo II de la Maestría en Inteligencia Artificial (UBA, 2026). El objetivo fue diseñar e implementar un agente de aprendizaje por refuerzo profundo capaz de controlar de forma adaptativa los semáforos de una grilla de intersecciones, minimizando las colas vehiculares y los tiempos de espera.
+
+Se desarrolló un entorno de simulación de tráfico completamente en Python sin dependencias externas de simuladores, y se compararon dos algoritmos Actor-Critic: A2C (Advantage Actor-Critic) como baseline y PPO-GAE (Proximal Policy Optimization con Generalized Advantage Estimation) como implementación avanzada. PPO-GAE incorpora 8 mejoras algorítmicas sustanciales sobre A2C y supera a todos los controladores de referencia evaluados.
+
+\subsection{1.1 Objetivo, hipótesis y criterios de evaluación}\label{objetivo-hipuxf3tesis-y-criterios-de-evaluaciuxf3n}
+
+El objetivo del trabajo no es solo implementar algoritmos Actor-Critic, sino demostrar empíricamente que las mejoras introducidas por PPO-GAE resuelven las limitaciones prácticas de A2C en un problema de control multiagente con espacio de estado y acción de alta dimensión.
+
+A partir de este objetivo se plantean las siguientes hipótesis de trabajo:
+
+\begin{itemize}
+\item
+  PPO-GAE converge a una política estable y de alta calidad que A2C no logra alcanzar en el mismo número de iteraciones.
+\item
+  El clipping de la función objetivo PPO previene los colapsos de política que generan la alta varianza observada en A2C.
+\item
+  La estimación GAE reduce la varianza de los gradientes frente a los retornos de n pasos utilizados por A2C.
+\item
+  El Curriculum Learning mejora la eficiencia de entrenamiento al graduar la dificultad del entorno desde demanda baja (30\%) hasta demanda completa (100\%).
+\end{itemize}
+
+Como criterios de evaluación se consideran: la recompensa media por episodio sobre múltiples semillas, la varianza de esa recompensa (estabilidad), la longitud media de colas vehiculares y el tiempo de espera promedio. Estos valores se comparan contra cinco políticas de referencia: Random, Fixed-Time, Actuated, A2C y PPO-GAE.
+
+\subsection{1.2 Alcance implementado y alineación con el repositorio}\label{alcance-implementado-y-alineaciuxf3n-con-el-repositorio}
+
+El repositorio implementa los cinco fases del plan de trabajo propuesto. La Fase 1 construye el entorno custom MultiIntersectionEnv (grilla 4×4, 144 dimensiones de observación, espacio de acción MultiDiscrete). La Fase 2 entrena el agente A2C baseline. La Fase 3 implementa PPO-GAE con 8 mejoras algorítmicas documentadas. La Fase 4 evalúa contra 5 controladores de referencia y realiza un barrido de hiperparámetros. La Fase 5 añade Curriculum Learning, exportación TorchScript y monitoreo con TensorBoard.
+
+El notebook tp\_final\_notebook.ipynb integra todas las fases en un único flujo reproducible, mientras que los scripts individuales (train\_ppo.py, train\_a2c.py, evaluate.py, sweep.py) permiten ejecutar cada fase de forma independiente.
+

@@ -1,0 +1,49 @@
+\chapter{Conclusiones, Limitaciones y Trabajo Futuro}
+
+El desarrollo de este trabajo permitió implementar, comparar y analizar en profundidad dos algoritmos Actor-Critic de Policy Gradient sobre un problema de control de tráfico multiagente. Las conclusiones más relevantes son:
+
+\begin{itemize}
+\item
+  PPO-GAE demuestra ser claramente superior a A2C en este dominio: logra reward medio de -534.55 frente a -2539.90 de A2C, siendo el único agente RL entrenado que supera a todas las heurísticas.
+\item
+  El clipping PPO es la mejora más crítica: sin él, A2C colapsa prematuramente en un espacio de acción 4¹⁶ dimensional, confirmando los resultados teóricos de Schulman et al.~(2017).
+\item
+  GAE reduce efectivamente la varianza: la stabilidad en evaluación (std = 5.32 vs 303.62 de A2C) valida empíricamente la ventaja de la estimación exponencialmente ponderada sobre retornos de n pasos.
+\item
+  El curriculum learning es fundamental para el cold-start: sin escala gradual de demanda, el agente tarda significativamente más en descubrir señales de recompensa informativas en las etapas iniciales.
+\item
+  La normalización de rewards online es más compleja de lo esperado: los tres bugs encontrados en ppo\_v1 (F1, F2, F3) evidencian que la persistencia correcta del RunningMeanStd es un detalle de implementación crítico.
+\item
+  Una red neuronal de \textasciitilde180K parámetros es suficiente para este problema: el tronco compartido con 16 cabezas independientes captura las dependencias espaciales de la grilla sin requerir arquitecturas más complejas.
+\end{itemize}
+
+\subsection{8.1 Limitaciones del Trabajo}\label{limitaciones-del-trabajo}
+
+Si bien los resultados son sólidos desde el punto de vista del RL aplicado, existen limitaciones que conviene explicitar:
+
+\begin{itemize}
+\item
+  El entorno es una simulación simplificada: la dinámica de Poisson independiente por carril no captura correlaciones espaciales reales entre intersecciones adyacentes como sí lo haría SUMO.
+\item
+  La evaluación se realizó sobre el mismo entorno de entrenamiento: no se midió generalización a patrones de demanda distintos a los vistos durante el entrenamiento.
+\item
+  A2C podría beneficiarse de más tiempo de entrenamiento: el baseline se entrenó con 200 updates mientras PPO usó 500; una comparación con el mismo número de steps sería más justa.
+\item
+  La arquitectura centralizada tiene limitaciones de escalabilidad: un agente que controla las 16 intersecciones simultáneamente no escala a grillas más grandes sin rediseño de la red.
+\end{itemize}
+
+\subsection{8.2 Trabajo Futuro}\label{trabajo-futuro}
+
+Como trabajo futuro se proponen las siguientes líneas de desarrollo:
+
+\begin{itemize}
+\item
+  Implementar SAC (Soft Actor-Critic) o TD3 para comparar enfoques off-policy vs on-policy en el mismo entorno.
+\item
+  Explorar arquitecturas de políticas descentralizadas (MAPPO, QMIX) donde cada intersección tenga su propio actor con comunicación limitada.
+\item
+  Integrar SUMO como entorno de evaluación final para validar la transferencia de la política aprendida a una simulación más realista.
+\item
+  Aplicar Prioritized Experience Replay y Double-Q correction para reducir la sobreestimación observada en algunas configuraciones del sweep.
+\end{itemize}
+

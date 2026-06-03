@@ -1,0 +1,149 @@
+\chapter{Algoritmos Implementados}
+
+\subsection{3.1 A2C --- Advantage Actor-Critic (Baseline, Fase 2)}\label{a2c-advantage-actor-critic-baseline-fase-2}
+
+A2C es un algoritmo Actor-Critic on-policy y síncrono. El actor aprende una política estocástica π\_θ(a\textbar s), mientras que el crítico estima la función de valor V\_φ(s) para calcular la ventaja que guía las actualizaciones del actor. A diferencia de A3C (versión asíncrona), A2C sincroniza todos los entornos antes de cada actualización del gradiente.
+
+La función de pérdida combinada es:
+
+\begin{quote}
+L = -L\_actor - c\_e * H(π\_θ) + c\_v * L\_critic\\
+\strut \\
+L\_actor = E{[}log π\_θ(a\textbar s) * A\_t{]} (gradiente de política)\\
+L\_critic = MSE(V\_φ(s), G\_t) (error de valor)\\
+H(π\_θ) = -Σ\_a π\_θ(a\textbar s) log π\_θ(a\textbar s) (entropía, exploración)
+\end{quote}
+
+Las ventajas se calculan como retornos de n pasos (n-step returns) sin GAE. La implementación utiliza 16 entornos vectorizados en paralelo (SyncVectorEnv), una única época de actualización por rollout, y coeficiente de entropía estático c\_e = 0.01.
+
+\begin{quote}
+\# Actualización A2C --- n-step returns (sin GAE)\\
+advantages = returns - values.detach()\\
+loss\_actor = -(log\_probs * advantages.detach()).mean()\\
+loss\_critic = F.mse\_loss(values, returns)\\
+loss\_entropy = dist\_entropy.mean()\\
+\strut \\
+loss = loss\_actor + c\_v * loss\_critic - c\_e * loss\_entropy\\
+loss.backward()\\
+torch.nn.utils.clip\_grad\_norm\_(model.parameters(), max\_norm=0.5)\\
+optimizer.step()
+\end{quote}
+
+Limitación observada: A2C mostró alta inestabilidad en este problema (std = 303.62 en evaluación), lo que motivó el desarrollo de PPO-GAE con mejoras específicas para estabilizar el entrenamiento.
+
+\subsection{3.2 PPO-GAE --- Proximal Policy Optimization con GAE (Fase 3)}\label{ppo-gae-proximal-policy-optimization-con-gae-fase-3}
+
+PPO (Schulman et al., 2017) introduce un mecanismo de clipping en la función objetivo del actor que limita el tamaño de cada actualización de política, previniendo los colapsos que sufre A2C. La función de pérdida clipeada es:
+
+\begin{quote}
+L\_CLIP(θ) = E{[} min(r\_t * A\_t, clip(r\_t, 1-ε, 1+ε) * A\_t) {]}\\
+\strut \\
+donde r\_t = π\_θ(a\_t\textbar s\_t) / π\_θ\_old(a\_t\textbar s\_t) (ratio de probabilidades)\\
+A\_t = ventaja GAE en el paso t\\
+ε = 0.2 (hiperparámetro de clipping)
+\end{quote}
+
+La Estimación de Ventaja Generalizada (GAE, Schulman et al., 2015) usa un parámetro λ para interpolar entre retornos de un paso (alta sesgo, baja varianza) y retornos de Monte Carlo (bajo sesgo, alta varianza):
+
+\begin{quote}
+\# GAE --- Generalized Advantage Estimation\\
+delta\_t = r\_t + γ * V(s\_\{t+1\}) - V(s\_t) (TD error)\\
+A\_t\^{}GAE = Σ\_\{l≥0\} (γλ)\^{}l * delta\_\{t+l\} (suma ponderada exponencial)\\
+\strut \\
+\# Implementación vectorizada (backward pass)\\
+gae = 0\\
+for t in reversed(range(T)):\\
+delta = rewards{[}t{]} + gamma * values{[}t+1{]} * (1-dones{[}t{]}) - values{[}t{]}\\
+gae = delta + gamma * lam * (1-dones{[}t{]}) * gae\\
+advantages{[}t{]} = gae\\
+returns = advantages + values{[}:-1{]}
+\end{quote}
+
+\subsection{3.3 Las 8 Mejoras Algorítmicas de PPO-GAE sobre A2C}\label{las-8-mejoras-algoruxedtmicas-de-ppo-gae-sobre-a2c}
+
+La siguiente tabla resume las 8 mejoras implementadas en PPO-GAE respecto al baseline A2C:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.0621}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1931}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.4414}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2897}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{\#}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Mejora}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Descripción}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Impacto}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & PPO Clipping (ε=0.2) & Acota las actualizaciones de política mediante ratio clipeado & Previene colapsos de política \\
+2 & GAE (λ=0.95) & Estimación de ventaja exponencialmente ponderada & Reduce varianza de gradiente vs n-step \\
+3 & Reward Normalization & RunningMeanStd (algoritmo de Welford) online & Estabiliza la señal de recompensa \\
+4 & Gradient Clipping (0.5) & Norma máxima del gradiente en actor y crítico & Previene divergencia de parámetros \\
+5 & Entropy Decay (0.05→0.01) & Decaimiento lineal del coeficiente de entropía & Explora más al inicio, explota al final \\
+6 & Multi-Epoch Updates (K=4) & 4 épocas PPO por rollout con mini-batches & Reutiliza 4× cada experiencia \\
+7 & Optimizadores separados & Actor lr=3e-4 vs Crítico lr=1e-3 & El crítico aprende más rápido \\
+8 & Curriculum Learning & 3 etapas de demanda: 30\%→60\%→100\% & Mitiga el cold-start problem \\
+\end{longtable}
+
+\begin{quote}
+\# Pérdida PPO completa\\
+loss\_clip = -torch.min(ratio * adv, clipped\_ratio * adv).mean()\\
+loss\_vf = F.mse\_loss(values, returns) \# + VF clipping PPO-style\\
+loss\_entropy = -dist\_entropy.mean()\\
+\strut \\
+loss = loss\_clip + c\_v * loss\_vf + c\_e * loss\_entropy\\
+\strut \\
+\# KL Early Stopping: abortar epoch si KL \textgreater{} kl\_target\\
+approx\_kl = (old\_log\_probs - new\_log\_probs).mean().item()\\
+if approx\_kl \textgreater{} kl\_target: break
+\end{quote}
+
+\subsection{3.4 Arquitectura de Red Neuronal --- SharedActorCritic}\label{arquitectura-de-red-neuronal-sharedactorcritic}
+
+Ambos algoritmos comparten la misma arquitectura de red neuronal (models/actor\_critic.py). El tronco compartido extrae características del estado; a partir de él se bifurcan las 16 cabezas del actor (una por intersección) y la cabeza del crítico:
+
+\begin{quote}
+class SharedActorCritic(nn.Module):\\
+\# Tronco compartido: 144 → 256 → 256\\
+self.trunk = nn.Sequential(\\
+nn.Linear(144, 256), nn.ReLU(),\\
+nn.Linear(256, 256), nn.ReLU()\\
+)\\
+\# 16 cabezas independientes del actor (una por intersección)\\
+self.actor\_heads = nn.ModuleList({[}\\
+nn.Linear(256, 4) for \_ in range(16)\\
+{]})\\
+\# Cabeza del crítico: 256 → 128 → 1\\
+self.critic = nn.Sequential(\\
+nn.Linear(256, 128), nn.ReLU(), nn.Linear(128, 1)\\
+)\\
+\strut \\
+def forward(self, obs):\\
+shared = self.trunk(obs) \# R\^{}256\\
+dists = {[}Categorical(logits=h(shared)) \# 16 distribuciones\\
+for h in self.actor\_heads{]}\\
+value = self.critic(shared).squeeze(-1) \# escalar V(s)\\
+return dists, value
+\end{quote}
+
+Parámetros totales: \textasciitilde180K. Inicialización ortogonal con ganancias diferenciadas para actor (0.01) y crítico (1.0). El forward pass produce 16 distribuciones categóricas independientes sobre las que se muestrea una acción por intersección.
+
+\subsection{3.5 Ciclo de Aprendizaje Actor-Crítico}\label{ciclo-de-aprendizaje-actor-cruxedtico}
+
+Ambos métodos (A2C y PPO-GAE) pertenecen a la familia actor-crítico. Esto significa que el modelo aprende dos funciones en paralelo: el actor decide qué acción tomar (qué fase de semáforo activar en cada intersección), mientras que el crítico estima el valor esperado del estado actual, es decir, cuánta recompensa acumulada puede esperarse desde ese punto.
+
+El ciclo de aprendizaje sigue los siguientes pasos: (1) el agente recibe el estado del entorno (colas + fases + tiempo); (2) el actor selecciona una acción (fase por intersección); (3) el entorno simula el tráfico y devuelve una recompensa; (4) el crítico estima el valor V(s); (5) se calcula la ventaja A(s,a) que mide cuánto mejor o peor fue la acción respecto a lo esperado; (6) tanto el actor como el crítico se actualizan usando el gradiente de sus respectivas funciones de pérdida. El nuevo estado resultante reinicia el ciclo.
+
+La diferencia principal entre A2C y PPO-GAE radica en el paso de actualización: A2C aplica el gradiente de política directamente sobre la ventaja estimada, lo que puede generar actualizaciones bruscas en espacios de acción de alta dimensión. PPO introduce un término de clipping que impide que la nueva política se aleje demasiado de la anterior, mientras que GAE suaviza la estimación de ventaja combinando retornos de distintos horizontes temporales para equilibrar sesgo y varianza.
+
+\emph{Figura 0c: Diagrama conceptual del ciclo de aprendizaje actor-crítico para control adaptativo de semáforos --- Estado → Actor → Acción → Entorno → Crítico → Ventaja → Actualización (guardado en results/diagrama\_actor\_critico.png)}
+
+\includegraphics[width=6.5in,height=2.72093in]{figures/image9.png}
+

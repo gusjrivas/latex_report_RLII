@@ -1,0 +1,72 @@
+\chapter{Arquitectura del Proyecto}
+
+\subsection{7.1 Estructura General}\label{estructura-general}
+
+El proyecto está organizado en módulos independientes que siguen una separación clara de responsabilidades:
+
+\begin{quote}
+Reinforcement\_learning\_2/\\
+├── envs/\\
+│ ├── traffic\_grid\_env.py \# MultiIntersectionEnv: 144-dim obs, Poisson, min-green\\
+│ └── sumo\_adapter.py \# Adaptador opcional para simulador SUMO\\
+├── models/\\
+│ └── actor\_critic.py \# SharedActorCritic: tronco + 16 actores + crítico\\
+├── algorithms/\\
+│ ├── rollout\_buffer.py \# RolloutBuffer: GAE y n-step returns\\
+│ ├── a2c.py \# A2CTrainer: baseline Fase 2\\
+│ └── ppo.py \# PPOTrainer: PPO-GAE v2 fixed, Fases 3+5\\
+├── utils/\\
+│ ├── curriculum.py \# CurriculumScheduler: 3 etapas de demanda\\
+│ ├── running\_stats.py \# RunningMeanStd: normalización online (Welford)\\
+│ └── logger.py \# MetricLogger: TensorBoard + matplotlib\\
+├── train\_a2c.py \# Entrada Fase 2: entrenamiento A2C\\
+├── train\_ppo.py \# Entrada Fases 3+5: entrenamiento PPO (-\/-curriculum)\\
+├── evaluate.py \# Entrada Fase 4: evaluación multi-semilla\\
+├── sweep.py \# Entrada Fase 4: barrido de hiperparámetros\\
+├── tp\_final\_notebook.ipynb \# Notebook: todas las fases integradas\\
+├── results/ \# Gráficas, tablas, TensorBoard logs, history.npy\\
+└── checkpoints/ \# Modelos guardados (.pt) + TorchScript (.pt scripted)
+\end{quote}
+
+\subsection{7.2 Módulos Clave}\label{muxf3dulos-clave}
+
+RolloutBuffer (algorithms/rollout\_buffer.py): almacena las transiciones (obs, actions, rewards, dones, values, log\_probs) recolectadas durante el rollout. Implementa compute\_returns\_and\_advantages() con dos modos: GAE para PPO y retornos de n pasos para A2C. La interfaz es uniforme para ambos entrenadores.
+
+RunningMeanStd (utils/running\_stats.py): normalización online de recompensas usando el algoritmo de Welford para estabilidad numérica. Mantiene media y varianza running sin necesidad de almacenar el historial completo. Se serializa junto con el modelo para persistencia correcta entre sesiones de entrenamiento.
+
+MetricLogger (utils/logger.py): escribe métricas a TensorBoard via SummaryWriter y produce gráficas matplotlib de múltiples paneles al final del entrenamiento. Desacopla la lógica de monitoreo de los entrenadores.
+
+\subsection{7.3 Reproducibilidad y Semillas}\label{reproducibilidad-y-semillas}
+
+El proyecto garantiza reproducibilidad mediante semillas controladas en todos los niveles: torch.manual\_seed(), numpy.random.seed() y semillas individuales por instancia de entorno en el VecEnv. Los resultados reportados fueron obtenidos con seed=0 para entrenamiento y seeds 0-4 para evaluación.
+
+\begin{quote}
+\# Reproducibilidad completa\\
+torch.manual\_seed(seed)\\
+np.random.seed(seed)\\
+envs = make\_vec\_env(n\_envs=16, base\_seed=seed) \# seeds: seed, seed+1, ..., seed+15\\
+\strut \\
+\# Exportación TorchScript para inferencia reproducible\\
+scripted = torch.jit.script(model)\\
+torch.jit.save(scripted, "checkpoints/ppo/policy\_scripted.pt")
+\end{quote}
+
+\subsection{7.4 Comandos de Ejecución}\label{comandos-de-ejecuciuxf3n}
+
+\begin{quote}
+\# Fase 2: A2C baseline\\
+python train\_a2c.py -\/-n\_updates 200 -\/-n\_steps 128 -\/-n\_envs 16\\
+\strut \\
+\# Fase 3: PPO-GAE con todas las mejoras\\
+python train\_ppo.py -\/-n\_updates 500 -\/-seed 0\\
+\strut \\
+\# Fase 3+5: PPO con curriculum learning\\
+python train\_ppo.py -\/-n\_updates 500 -\/-curriculum -\/-seed 0\\
+\strut \\
+\# Fase 4: evaluación multi-semilla contra 5 baselines\\
+python evaluate.py -\/-n\_seeds 5 -\/-n\_eval\_episodes 20\\
+\strut \\
+\# Fase 4: barrido de hiperparámetros\\
+python sweep.py -\/-n\_updates\_sweep 100
+\end{quote}
+

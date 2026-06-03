@@ -1,0 +1,96 @@
+\chapter{Resumen de Técnicas y Configuración Experimental}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1028}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2523}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2523}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1776}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.1963}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Fase}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Algoritmo}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Entorno}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Updates}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Envs paralelos}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Fase 2 & A2C (baseline) & MultiIntersectionEnv 4×4 & 200 & 16 \\
+Fase 3 & PPO-GAE (v2 fixed) & MultiIntersectionEnv 4×4 & 500 & 16 \\
+Fase 4 & Evaluación multi-semilla & MultiIntersectionEnv 4×4 & 5 seeds × 20 eps & --- \\
+Fase 4 & Hyperparameter Sweep & MultiIntersectionEnv 4×4 & 100/config & --- \\
+Fase 5 & PPO + Curriculum & MultiIntersectionEnv 4×4 & 500 & 16 \\
+\end{longtable}
+
+\subsection{4.1 Hiperparámetros Principales}\label{hiperparuxe1metros-principales}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3600}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.2400}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3733}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Parámetro}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{A2C}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{PPO-GAE}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Factor de descuento γ & 0.99 & 0.99 \\
+GAE lambda λ & --- (n-step) & 0.95 \\
+PPO clip ε & --- (sin clip) & 0.2 \\
+Learning rate actor & 3e-4 & 3e-4 (decay lineal) \\
+Learning rate crítico & 3e-4 (shared) & 1e-3 (separado) \\
+Épocas PPO por rollout & 1 & 4 \\
+Mini-batch size & --- & 256 \\
+Rollout length N & 128 & 128 \\
+Coef. entropía c\_e & 0.01 (estático) & 0.05→0.01 (decay) \\
+Coef. valor c\_v & 0.5 & 0.5 \\
+Grad clip max norm & 0.5 & 0.5 \\
+KL target (early stop) & --- & 0.02 \\
+Warmup steps & --- & 512 (pre-seed normalizer) \\
+\end{longtable}
+
+\subsection{4.2 Curriculum Learning (Fase 5)}\label{curriculum-learning-fase-5}
+
+La Fase 5 incorpora un programador de curriculum (utils/curriculum.py) que escala progresivamente la demanda de tráfico en tres etapas para evitar el cold-start problem:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1818}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.1818}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2597}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.3506}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Etapa}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Demanda}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Duración}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Umbral de avance}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Etapa 1 & 30\% & 150 updates & reward promedio \textless{} -5.5 \\
+Etapa 2 & 60\% & 150 updates & reward promedio \textless{} -3.5 \\
+Etapa 3 & 100\% & remaining updates & --- \\
+\end{longtable}
+
+\includegraphics[width=6.5in,height=1.95in]{figures/image11.png}
+
+\emph{Figura 4.2: Fase 5 --- Progresión de demanda del curriculum (simulada). El scheduler avanza de Etapa 1 (30\%) a Etapa 2 (60\%) y Etapa 3 (100\%) según el presupuesto de actualizaciones o el umbral de recompensa.}
+

@@ -1,0 +1,44 @@
+\chapter{Descripción del Problema y Enfoque}
+
+\subsection{2.1 Formulación del Problema}\label{formulaciuxf3n-del-problema}
+
+El Aprendizaje por Refuerzo modela la interacción de un agente con su entorno mediante el paradigma del Proceso de Decisión de Markov (MDP), definido como la tupla (S, A, P, R, γ), donde S es el espacio de estados, A el espacio de acciones, P la función de transición, R la función de recompensa y γ ∈ {[}0,1) el factor de descuento. El objetivo es aprender una política π que maximice el retorno esperado acumulado Gₜ = Σₖ₌₀\^{}∞ γᵏ rₜ₊ₖ₊₁.
+
+En este trabajo el problema de control de tráfico se formula como un MDP con espacio de estado continuo de alta dimensión (R¹⁴⁴) y espacio de acción combinatorio (MultiDiscrete({[}4{]}×16)). Esta complejidad hace inviables los métodos tabulares clásicos de RLI y requiere aproximación por función neuronal profunda con algoritmos de política de gradiente.
+
+\subsection{2.2 Problema Principal: Control Adaptativo de Semáforos en Grilla 4×4}\label{problema-principal-control-adaptativo-de-semuxe1foros-en-grilla-44}
+
+El entorno central es MultiIntersectionEnv, una grilla de 16 intersecciones (4 filas × 4 columnas) implementada íntegramente en Python. Cada intersección tiene 4 carriles y puede estar en uno de 4 fases de semáforo. Un agente centralizado observa el estado completo de la grilla y selecciona la fase activa de cada intersección en cada paso de tiempo.
+
+La dinámica de vehículos sigue un proceso de Poisson independiente por carril (λ = 0.3 veh/paso a demanda 1.0). Las partidas son aproximadamente 2 vehículos/paso desde los carriles servidos por la fase activa. Se impone una restricción de verde mínimo de 5 pasos antes de permitir un cambio de fase. Cada episodio tiene 720 pasos (\textasciitilde1 hora simulada a 5 segundos/paso).
+
+La señal de recompensa densa penaliza simultáneamente las colas y los tiempos de espera:
+
+\begin{quote}
+r\_t = -(Σ queue\_lengths / N\_lanes) - 0.1 * (Σ waiting\_times / N\_lanes)
+\end{quote}
+
+Esta señal es negativa en todo momento (problema de minimización); valores cercanos a cero indican tráfico fluido, mientras que valores muy negativos reflejan congestión severa.
+
+\subsection{2.3 Observación, Acción y Espacio de Estado}\label{observaciuxf3n-acciuxf3n-y-espacio-de-estado}
+
+Vector de observación (144 dimensiones): por cada una de las 16 intersecciones se extraen 9 características --- longitud de cola en 4 carriles (normalizada por capacidad de 20 vehículos), fase actual (codificación one-hot de 4 dimensiones) y tiempo transcurrido en la fase actual (normalizado por 120 segundos). El espacio resultante es {[}0,1{]}¹⁴⁴.
+
+Espacio de acción: MultiDiscrete({[}4{]}×16), es decir 16 decisiones discretas independientes (una por intersección), cada una seleccionando la próxima fase activa entre 4 posibles. El número total de combinaciones de acción es 4¹⁶ ≈ 4.3×10⁹, lo que hace inviable cualquier enfoque tabular.
+
+\subsection{2.4 Visualización del Modelo de Semáforos}\label{visualizaciuxf3n-del-modelo-de-semuxe1foros}
+
+El notebook incluye una representación visual del entorno que permite interpretar el comportamiento del sistema antes de entrenar los agentes. La grilla 4×4 muestra las 16 intersecciones con sus fases activas de semáforo, las colas de vehículos por dirección y la dinámica del tráfico en tiempo real. Esta visualización no modifica el entrenamiento: sirve para comprender qué está aprendiendo el agente.
+
+En cada intersección se muestran: la fase activa del semáforo (indicada con una luz verde), las colas de vehículos por dirección (Norte, Este, Sur, Oeste) representadas como barras proporcionales, y el comportamiento dinámico del entorno a medida que cambian las fases. El notebook también genera animaciones HTML compatibles con Google Colab que permiten observar la evolución del tráfico paso a paso.
+
+\emph{Figura 0a: Visualización estática del modelo de semáforos --- grilla 4×4 con fases activas (verde/rojo) y barras de cola por dirección}
+
+\includegraphics[width=5in,height=5.21054in]{figures/image7.png}
+
+El estado observado por el agente se representa además como una matriz 16×9, donde cada fila corresponde a una intersección y cada columna a una de las nueve características: cola en las cuatro direcciones (normalizada), fase activa en codificación one-hot (4 dimensiones) y tiempo de simulación normalizado. Esta representación facilita verificar que el agente recibe información significativa y no artefactos numéricos.
+
+\emph{Figura 0b: Matriz de estado observado por el agente --- 16 intersecciones × 9 características (colas normalizadas, fase one-hot, tiempo normalizado)}
+
+\includegraphics[width=6.5in,height=3.15948in]{figures/image8.png}
+
