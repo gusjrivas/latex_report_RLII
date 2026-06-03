@@ -1,0 +1,2958 @@
+%PDF-1.4
+%
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R 24 0 R 26 0 R 28 0 R 30 0 R 32 0 R 34 0 R 36 0 R 38 0 R 40 0 R 42 0 R 44 0 R 46 0 R] /Count 22 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 711 >>
+stream
+BT
+/F1 14 Tf
+54.0 788.0 Td
+(Universidad de Buenos Aires) Tj
+-54.0 -788.0 Td
+/F1 14 Tf
+54.0 758.0 Td
+(Maestra en Inteligencia Artificial) Tj
+-54.0 -758.0 Td
+/F1 18 Tf
+54.0 728.0 Td
+(Trabajo Prctico Final) Tj
+-54.0 -728.0 Td
+/F1 14 Tf
+54.0 690.0 Td
+(Aprendizaje por Refuerzo II) Tj
+-54.0 -690.0 Td
+/F1 18 Tf
+54.0 660.0 Td
+(Control Adaptativo de Trfico mediante PPO-GAE, A2C y) Tj
+-54.0 -660.0 Td
+/F1 18 Tf
+54.0 636.0 Td
+(Curriculum Learning) Tj
+-54.0 -636.0 Td
+/F1 10 Tf
+54.0 598.0 Td
+(Autores: Jorge Cuenca, Fabian Sarmiento, Gustavo Rivas) Tj
+-54.0 -598.0 Td
+/F1 10 Tf
+54.0 580.0 Td
+(Docente: Esp. Ing. Miguel Augusto Azar) Tj
+-54.0 -580.0 Td
+/F1 10 Tf
+54.0 562.0 Td
+(Fecha: Abril 2026) Tj
+-54.0 -562.0 Td
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 768 >>
+stream
+BT
+/F1 16 Tf
+54.0 788.0 Td
+(ndice) Tj
+-54.0 -788.0 Td
+/F1 10 Tf
+64.0 755.0 Td
+( Resumen Ejecutivo) Tj
+-64.0 -755.0 Td
+/F1 10 Tf
+64.0 737.0 Td
+( Descripcin del Problema y Enfoque) Tj
+-64.0 -737.0 Td
+/F1 10 Tf
+64.0 719.0 Td
+( Algoritmos Implementados) Tj
+-64.0 -719.0 Td
+/F1 10 Tf
+64.0 701.0 Td
+( Resumen de Tcnicas y Configuracin Experimental) Tj
+-64.0 -701.0 Td
+/F1 10 Tf
+64.0 683.0 Td
+( Resultados y Grficos de Entrenamiento) Tj
+-64.0 -683.0 Td
+/F1 10 Tf
+64.0 665.0 Td
+( Inconvenientes Encontrados y Soluciones) Tj
+-64.0 -665.0 Td
+/F1 10 Tf
+64.0 647.0 Td
+( Arquitectura del Proyecto) Tj
+-64.0 -647.0 Td
+/F1 10 Tf
+64.0 629.0 Td
+( Conclusiones, Limitaciones y Trabajo Futuro) Tj
+-64.0 -629.0 Td
+/F1 10 Tf
+64.0 611.0 Td
+( Referencias) Tj
+-64.0 -611.0 Td
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 4786 >>
+stream
+BT
+/F1 16 Tf
+54.0 788.0 Td
+(Resumen Ejecutivo) Tj
+-54.0 -788.0 Td
+/F1 10 Tf
+54.0 755.0 Td
+(El presente trabajo corresponde al Trabajo Prctico Final de la materia Aprendizaje por Refuerzo) Tj
+-54.0 -755.0 Td
+/F1 10 Tf
+54.0 741.0 Td
+(II de la Maestra en Inteligencia Artificial \(UBA, 2026\). El objetivo fue disear e implementar) Tj
+-54.0 -741.0 Td
+/F1 10 Tf
+54.0 727.0 Td
+(un agente de aprendizaje por refuerzo profundo capaz de controlar de forma adaptativa los) Tj
+-54.0 -727.0 Td
+/F1 10 Tf
+54.0 713.0 Td
+(semforos de una grilla de intersecciones, minimizando las colas vehiculares y los tiempos de) Tj
+-54.0 -713.0 Td
+/F1 10 Tf
+54.0 699.0 Td
+(espera.) Tj
+-54.0 -699.0 Td
+/F1 10 Tf
+54.0 681.0 Td
+(Se desarroll un entorno de simulacin de trfico completamente en Python sin dependencias) Tj
+-54.0 -681.0 Td
+/F1 10 Tf
+54.0 667.0 Td
+(externas de simuladores, y se compararon dos algoritmos Actor-Critic: A2C \(Advantage Actor-) Tj
+-54.0 -667.0 Td
+/F1 10 Tf
+54.0 653.0 Td
+(Critic\) como baseline y PPO-GAE \(Proximal Policy Optimization con Generalized Advantage) Tj
+-54.0 -653.0 Td
+/F1 10 Tf
+54.0 639.0 Td
+(Estimation\) como implementacin avanzada. PPO-GAE incorpora 8 mejoras algortmicas sustanciales) Tj
+-54.0 -639.0 Td
+/F1 10 Tf
+54.0 625.0 Td
+(sobre A2C y supera a todos los controladores de referencia evaluados.) Tj
+-54.0 -625.0 Td
+/F1 12 Tf
+54.0 607.0 Td
+(1.1 Objetivo, hiptesis y criterios de evaluacin) Tj
+-54.0 -607.0 Td
+/F1 10 Tf
+54.0 587.0 Td
+(El objetivo del trabajo no es solo implementar algoritmos Actor-Critic, sino demostrar) Tj
+-54.0 -587.0 Td
+/F1 10 Tf
+54.0 573.0 Td
+(empricamente que las mejoras introducidas por PPO-GAE resuelven las limitaciones prcticas de) Tj
+-54.0 -573.0 Td
+/F1 10 Tf
+54.0 559.0 Td
+(A2C en un problema de control multiagente con espacio de estado y accin de alta dimensin.) Tj
+-54.0 -559.0 Td
+/F1 10 Tf
+54.0 541.0 Td
+(A partir de este objetivo se plantean las siguientes hiptesis de trabajo:) Tj
+-54.0 -541.0 Td
+/F1 10 Tf
+64.0 523.0 Td
+() Tj
+-64.0 -523.0 Td
+/F1 10 Tf
+54.0 505.0 Td
+(PPO-GAE converge a una poltica estable y de alta calidad que A2C no logra alcanzar en el mismo) Tj
+-54.0 -505.0 Td
+/F1 10 Tf
+54.0 491.0 Td
+(nmero de iteraciones.) Tj
+-54.0 -491.0 Td
+/F1 10 Tf
+64.0 473.0 Td
+() Tj
+-64.0 -473.0 Td
+/F1 10 Tf
+54.0 455.0 Td
+(El clipping de la funcin objetivo PPO previene los colapsos de poltica que generan la alta) Tj
+-54.0 -455.0 Td
+/F1 10 Tf
+54.0 441.0 Td
+(varianza observada en A2C.) Tj
+-54.0 -441.0 Td
+/F1 10 Tf
+64.0 423.0 Td
+() Tj
+-64.0 -423.0 Td
+/F1 10 Tf
+54.0 405.0 Td
+(La estimacin GAE reduce la varianza de los gradientes frente a los retornos de n pasos) Tj
+-54.0 -405.0 Td
+/F1 10 Tf
+54.0 391.0 Td
+(utilizados por A2C.) Tj
+-54.0 -391.0 Td
+/F1 10 Tf
+64.0 373.0 Td
+() Tj
+-64.0 -373.0 Td
+/F1 10 Tf
+54.0 355.0 Td
+(El Curriculum Learning mejora la eficiencia de entrenamiento al graduar la dificultad del entorno) Tj
+-54.0 -355.0 Td
+/F1 10 Tf
+54.0 341.0 Td
+(desde demanda baja \(30%\) hasta demanda completa \(100%\).) Tj
+-54.0 -341.0 Td
+/F1 10 Tf
+54.0 323.0 Td
+(Como criterios de evaluacin se consideran: la recompensa media por episodio sobre mltiples) Tj
+-54.0 -323.0 Td
+/F1 10 Tf
+54.0 309.0 Td
+(semillas, la varianza de esa recompensa \(estabilidad\), la longitud media de colas vehiculares y) Tj
+-54.0 -309.0 Td
+/F1 10 Tf
+54.0 295.0 Td
+(el tiempo de espera promedio. Estos valores se comparan contra cinco polticas de referencia:) Tj
+-54.0 -295.0 Td
+/F1 10 Tf
+54.0 281.0 Td
+(Random, Fixed-Time, Actuated, A2C y PPO-GAE.) Tj
+-54.0 -281.0 Td
+/F1 12 Tf
+54.0 263.0 Td
+(1.2 Alcance implementado y alineacin con el repositorio) Tj
+-54.0 -263.0 Td
+/F1 10 Tf
+54.0 243.0 Td
+(El repositorio implementa los cinco fases del plan de trabajo propuesto. La Fase 1 construye el) Tj
+-54.0 -243.0 Td
+/F1 10 Tf
+54.0 229.0 Td
+(entorno custom MultiIntersectionEnv \(grilla 44, 144 dimensiones de observacin, espacio de) Tj
+-54.0 -229.0 Td
+/F1 10 Tf
+54.0 215.0 Td
+(accin MultiDiscrete\). La Fase 2 entrena el agente A2C baseline. La Fase 3 implementa PPO-GAE con) Tj
+-54.0 -215.0 Td
+/F1 10 Tf
+54.0 201.0 Td
+(8 mejoras algortmicas documentadas. La Fase 4 evala contra 5 controladores de referencia y) Tj
+-54.0 -201.0 Td
+/F1 10 Tf
+54.0 187.0 Td
+(realiza un barrido de hiperparmetros. La Fase 5 aade Curriculum Learning, exportacin) Tj
+-54.0 -187.0 Td
+/F1 10 Tf
+54.0 173.0 Td
+(TorchScript y monitoreo con TensorBoard.) Tj
+-54.0 -173.0 Td
+/F1 10 Tf
+54.0 155.0 Td
+(El notebook tp_final_notebook.ipynb integra todas las fases en un nico flujo reproducible,) Tj
+-54.0 -155.0 Td
+/F1 10 Tf
+54.0 141.0 Td
+(mientras que los scripts individuales \(train_ppo.py, train_a2c.py, evaluate.py, sweep.py\)) Tj
+-54.0 -141.0 Td
+/F1 10 Tf
+54.0 127.0 Td
+(permiten ejecutar cada fase de forma independiente.) Tj
+-54.0 -127.0 Td
+ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 11 0 R >>
+endobj
+11 0 obj
+<< /Length 5780 >>
+stream
+BT
+/F1 16 Tf
+54.0 788.0 Td
+(Descripcin del Problema y Enfoque) Tj
+-54.0 -788.0 Td
+/F1 12 Tf
+54.0 755.0 Td
+(2.1 Formulacin del Problema) Tj
+-54.0 -755.0 Td
+/F1 10 Tf
+54.0 735.0 Td
+(El Aprendizaje por Refuerzo modela la interaccin de un agente con su entorno mediante el) Tj
+-54.0 -735.0 Td
+/F1 10 Tf
+54.0 721.0 Td
+(paradigma del Proceso de Decisin de Markov \(MDP\), definido como la tupla \(S, A, P, R, ?\), donde) Tj
+-54.0 -721.0 Td
+/F1 10 Tf
+54.0 707.0 Td
+(S es el espacio de estados, A el espacio de acciones, P la funcin de transicin, R la funcin de) Tj
+-54.0 -707.0 Td
+/F1 10 Tf
+54.0 693.0 Td
+(recompensa y ? ? {[}0,1\) el factor de descuento. El objetivo es aprender una poltica ? que) Tj
+-54.0 -693.0 Td
+/F1 10 Tf
+54.0 679.0 Td
+(maximice el retorno esperado acumulado G? = ????^{}? ?? r?????.) Tj
+-54.0 -679.0 Td
+/F1 10 Tf
+54.0 661.0 Td
+(En este trabajo el problema de control de trfico se formula como un MDP con espacio de estado) Tj
+-54.0 -661.0 Td
+/F1 10 Tf
+54.0 647.0 Td
+(continuo de alta dimensin \(R??\) y espacio de accin combinatorio \(MultiDiscrete\({[}4{]}16\)\).) Tj
+-54.0 -647.0 Td
+/F1 10 Tf
+54.0 633.0 Td
+(Esta complejidad hace inviables los mtodos tabulares clsicos de RLI y requiere aproximacin por) Tj
+-54.0 -633.0 Td
+/F1 10 Tf
+54.0 619.0 Td
+(funcin neuronal profunda con algoritmos de poltica de gradiente.) Tj
+-54.0 -619.0 Td
+/F1 12 Tf
+54.0 601.0 Td
+(2.2 Problema Principal: Control Adaptativo de Semforos en Grilla 44) Tj
+-54.0 -601.0 Td
+/F1 10 Tf
+54.0 581.0 Td
+(El entorno central es MultiIntersectionEnv, una grilla de 16 intersecciones \(4 filas  4) Tj
+-54.0 -581.0 Td
+/F1 10 Tf
+54.0 567.0 Td
+(columnas\) implementada ntegramente en Python. Cada interseccin tiene 4 carriles y puede estar) Tj
+-54.0 -567.0 Td
+/F1 10 Tf
+54.0 553.0 Td
+(en uno de 4 fases de semforo. Un agente centralizado observa el estado completo de la grilla y) Tj
+-54.0 -553.0 Td
+/F1 10 Tf
+54.0 539.0 Td
+(selecciona la fase activa de cada interseccin en cada paso de tiempo.) Tj
+-54.0 -539.0 Td
+/F1 10 Tf
+54.0 521.0 Td
+(La dinmica de vehculos sigue un proceso de Poisson independiente por carril \(? = 0.3 veh/paso a) Tj
+-54.0 -521.0 Td
+/F1 10 Tf
+54.0 507.0 Td
+(demanda 1.0\). Las partidas son aproximadamente 2 vehculos/paso desde los carriles servidos por) Tj
+-54.0 -507.0 Td
+/F1 10 Tf
+54.0 493.0 Td
+(la fase activa. Se impone una restriccin de verde mnimo de 5 pasos antes de permitir un cambio) Tj
+-54.0 -493.0 Td
+/F1 10 Tf
+54.0 479.0 Td
+(de fase. Cada episodio tiene 720 pasos \(textasciitilde1 hora simulada a 5 segundos/paso\).) Tj
+-54.0 -479.0 Td
+/F1 10 Tf
+54.0 461.0 Td
+(La seal de recompensa densa penaliza simultneamente las colas y los tiempos de espera:) Tj
+-54.0 -461.0 Td
+/F1 10 Tf
+54.0 443.0 Td
+(r_t = -\(? queue_lengths / N_lanes\) - 0.1 * \(? waiting_times / N_lanes\)) Tj
+-54.0 -443.0 Td
+/F1 10 Tf
+54.0 425.0 Td
+(Esta seal es negativa en todo momento \(problema de minimizacin\); valores cercanos a cero) Tj
+-54.0 -425.0 Td
+/F1 10 Tf
+54.0 411.0 Td
+(indican trfico fluido, mientras que valores muy negativos reflejan congestin severa.) Tj
+-54.0 -411.0 Td
+/F1 12 Tf
+54.0 393.0 Td
+(2.3 Observacin, Accin y Espacio de Estado) Tj
+-54.0 -393.0 Td
+/F1 10 Tf
+54.0 373.0 Td
+(Vector de observacin \(144 dimensiones\): por cada una de las 16 intersecciones se extraen 9) Tj
+-54.0 -373.0 Td
+/F1 10 Tf
+54.0 359.0 Td
+(caractersticas  longitud de cola en 4 carriles \(normalizada por capacidad de 20 vehculos\),) Tj
+-54.0 -359.0 Td
+/F1 10 Tf
+54.0 345.0 Td
+(fase actual \(codificacin one-hot de 4 dimensiones\) y tiempo transcurrido en la fase actual) Tj
+-54.0 -345.0 Td
+/F1 10 Tf
+54.0 331.0 Td
+(\(normalizado por 120 segundos\). El espacio resultante es {[}0,1{]}??.) Tj
+-54.0 -331.0 Td
+/F1 10 Tf
+54.0 313.0 Td
+(Espacio de accin: MultiDiscrete\({[}4{]}16\), es decir 16 decisiones discretas independientes) Tj
+-54.0 -313.0 Td
+/F1 10 Tf
+54.0 299.0 Td
+(\(una por interseccin\), cada una seleccionando la prxima fase activa entre 4 posibles. El nmero) Tj
+-54.0 -299.0 Td
+/F1 10 Tf
+54.0 285.0 Td
+(total de combinaciones de accin es 4? ? 4.310?, lo que hace inviable cualquier enfoque) Tj
+-54.0 -285.0 Td
+/F1 10 Tf
+54.0 271.0 Td
+(tabular.) Tj
+-54.0 -271.0 Td
+/F1 12 Tf
+54.0 253.0 Td
+(2.4 Visualizacin del Modelo de Semforos) Tj
+-54.0 -253.0 Td
+/F1 10 Tf
+54.0 233.0 Td
+(El notebook incluye una representacin visual del entorno que permite interpretar el) Tj
+-54.0 -233.0 Td
+/F1 10 Tf
+54.0 219.0 Td
+(comportamiento del sistema antes de entrenar los agentes. La grilla 44 muestra las 16) Tj
+-54.0 -219.0 Td
+/F1 10 Tf
+54.0 205.0 Td
+(intersecciones con sus fases activas de semforo, las colas de vehculos por direccin y la) Tj
+-54.0 -205.0 Td
+/F1 10 Tf
+54.0 191.0 Td
+(dinmica del trfico en tiempo real. Esta visualizacin no modifica el entrenamiento: sirve para) Tj
+-54.0 -191.0 Td
+/F1 10 Tf
+54.0 177.0 Td
+(comprender qu est aprendiendo el agente.) Tj
+-54.0 -177.0 Td
+/F1 10 Tf
+54.0 159.0 Td
+(En cada interseccin se muestran: la fase activa del semforo \(indicada con una luz verde\), las) Tj
+-54.0 -159.0 Td
+/F1 10 Tf
+54.0 145.0 Td
+(colas de vehculos por direccin \(Norte, Este, Sur, Oeste\) representadas como barras) Tj
+-54.0 -145.0 Td
+/F1 10 Tf
+54.0 131.0 Td
+(proporcionales, y el comportamiento dinmico del entorno a medida que cambian las fases. El) Tj
+-54.0 -131.0 Td
+/F1 10 Tf
+54.0 117.0 Td
+(notebook tambin genera animaciones HTML compatibles con Google Colab que permiten observar la) Tj
+-54.0 -117.0 Td
+/F1 10 Tf
+54.0 103.0 Td
+(evolucin del trfico paso a paso.) Tj
+-54.0 -103.0 Td
+/F1 10 Tf
+54.0 85.0 Td
+(Figura 0a: Visualizacin esttica del modelo de semforos  grilla 44 con fases activas) Tj
+-54.0 -85.0 Td
+/F1 10 Tf
+54.0 71.0 Td
+(\(verde/rojo\) y barras de cola por direccin) Tj
+-54.0 -71.0 Td
+ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 13 0 R >>
+endobj
+13 0 obj
+<< /Length 1089 >>
+stream
+BT
+/F1 9 Tf
+66.0 788.0 Td
+([Figura incluida en el proyecto: figures/image7.png]) Tj
+-66.0 -788.0 Td
+/F1 10 Tf
+54.0 770.0 Td
+(El estado observado por el agente se representa adems como una matriz 169, donde cada fila) Tj
+-54.0 -770.0 Td
+/F1 10 Tf
+54.0 756.0 Td
+(corresponde a una interseccin y cada columna a una de las nueve caractersticas: cola en las) Tj
+-54.0 -756.0 Td
+/F1 10 Tf
+54.0 742.0 Td
+(cuatro direcciones \(normalizada\), fase activa en codificacin one-hot \(4 dimensiones\) y tiempo de) Tj
+-54.0 -742.0 Td
+/F1 10 Tf
+54.0 728.0 Td
+(simulacin normalizado. Esta representacin facilita verificar que el agente recibe informacin) Tj
+-54.0 -728.0 Td
+/F1 10 Tf
+54.0 714.0 Td
+(significativa y no artefactos numricos.) Tj
+-54.0 -714.0 Td
+/F1 10 Tf
+54.0 696.0 Td
+(Figura 0b: Matriz de estado observado por el agente  16 intersecciones  9 caractersticas) Tj
+-54.0 -696.0 Td
+/F1 10 Tf
+54.0 682.0 Td
+(\(colas normalizadas, fase one-hot, tiempo normalizado\)) Tj
+-54.0 -682.0 Td
+/F1 9 Tf
+66.0 664.0 Td
+([Figura incluida en el proyecto: figures/image8.png]) Tj
+-66.0 -664.0 Td
+ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 15 0 R >>
+endobj
+15 0 obj
+<< /Length 4320 >>
+stream
+BT
+/F1 16 Tf
+54.0 788.0 Td
+(Algoritmos Implementados) Tj
+-54.0 -788.0 Td
+/F1 12 Tf
+54.0 755.0 Td
+(3.1 A2C  Advantage Actor-Critic \(Baseline, Fase 2\)) Tj
+-54.0 -755.0 Td
+/F1 10 Tf
+54.0 735.0 Td
+(A2C es un algoritmo Actor-Critic on-policy y sncrono. El actor aprende una poltica estocstica) Tj
+-54.0 -735.0 Td
+/F1 10 Tf
+54.0 721.0 Td
+(?_?\(atextbar s\), mientras que el crtico estima la funcin de valor V_?\(s\) para calcular la) Tj
+-54.0 -721.0 Td
+/F1 10 Tf
+54.0 707.0 Td
+(ventaja que gua las actualizaciones del actor. A diferencia de A3C \(versin asncrona\), A2C) Tj
+-54.0 -707.0 Td
+/F1 10 Tf
+54.0 693.0 Td
+(sincroniza todos los entornos antes de cada actualizacin del gradiente.) Tj
+-54.0 -693.0 Td
+/F1 10 Tf
+54.0 675.0 Td
+(La funcin de prdida combinada es:) Tj
+-54.0 -675.0 Td
+/F1 10 Tf
+54.0 657.0 Td
+(L = -L_actor - c_e * H\(?_?\) + c_v * L_critic) Tj
+-54.0 -657.0 Td
+/F1 10 Tf
+54.0 639.0 Td
+(strut) Tj
+-54.0 -639.0 Td
+/F1 10 Tf
+54.0 621.0 Td
+(L_actor = E{[}log ?_?\(atextbar s\) * A_t{]} \(gradiente de poltica\)) Tj
+-54.0 -621.0 Td
+/F1 10 Tf
+54.0 603.0 Td
+(L_critic = MSE\(V_?\(s\), G_t\) \(error de valor\)) Tj
+-54.0 -603.0 Td
+/F1 10 Tf
+54.0 585.0 Td
+(H\(?_?\) = -?_a ?_?\(atextbar s\) log ?_?\(atextbar s\) \(entropa, exploracin\)) Tj
+-54.0 -585.0 Td
+/F1 10 Tf
+54.0 567.0 Td
+(Las ventajas se calculan como retornos de n pasos \(n-step returns\) sin GAE. La implementacin) Tj
+-54.0 -567.0 Td
+/F1 10 Tf
+54.0 553.0 Td
+(utiliza 16 entornos vectorizados en paralelo \(SyncVectorEnv\), una nica poca de actualizacin) Tj
+-54.0 -553.0 Td
+/F1 10 Tf
+54.0 539.0 Td
+(por rollout, y coeficiente de entropa esttico c_e = 0.01.) Tj
+-54.0 -539.0 Td
+/F1 10 Tf
+54.0 521.0 Td
+(# Actualizacin A2C  n-step returns \(sin GAE\)) Tj
+-54.0 -521.0 Td
+/F1 10 Tf
+54.0 503.0 Td
+(advantages = returns - values.detach\(\)) Tj
+-54.0 -503.0 Td
+/F1 10 Tf
+54.0 485.0 Td
+(loss_actor = -\(log_probs * advantages.detach\(\)\).mean\(\)) Tj
+-54.0 -485.0 Td
+/F1 10 Tf
+54.0 467.0 Td
+(loss_critic = F.mse_loss\(values, returns\)) Tj
+-54.0 -467.0 Td
+/F1 10 Tf
+54.0 449.0 Td
+(loss_entropy = dist_entropy.mean\(\)) Tj
+-54.0 -449.0 Td
+/F1 10 Tf
+54.0 431.0 Td
+(strut) Tj
+-54.0 -431.0 Td
+/F1 10 Tf
+54.0 413.0 Td
+(loss = loss_actor + c_v * loss_critic - c_e * loss_entropy) Tj
+-54.0 -413.0 Td
+/F1 10 Tf
+54.0 395.0 Td
+(loss.backward\(\)) Tj
+-54.0 -395.0 Td
+/F1 10 Tf
+54.0 377.0 Td
+(torch.nn.utils.clip_grad_norm_\(model.parameters\(\), max_norm=0.5\)) Tj
+-54.0 -377.0 Td
+/F1 10 Tf
+54.0 359.0 Td
+(optimizer.step\(\)) Tj
+-54.0 -359.0 Td
+/F1 10 Tf
+54.0 341.0 Td
+(Limitacin observada: A2C mostr alta inestabilidad en este problema \(std = 303.62 en) Tj
+-54.0 -341.0 Td
+/F1 10 Tf
+54.0 327.0 Td
+(evaluacin\), lo que motiv el desarrollo de PPO-GAE con mejoras especficas para estabilizar el) Tj
+-54.0 -327.0 Td
+/F1 10 Tf
+54.0 313.0 Td
+(entrenamiento.) Tj
+-54.0 -313.0 Td
+/F1 12 Tf
+54.0 295.0 Td
+(3.2 PPO-GAE  Proximal Policy Optimization con GAE \(Fase 3\)) Tj
+-54.0 -295.0 Td
+/F1 10 Tf
+54.0 275.0 Td
+(PPO \(Schulman et al., 2017\) introduce un mecanismo de clipping en la funcin objetivo del actor) Tj
+-54.0 -275.0 Td
+/F1 10 Tf
+54.0 261.0 Td
+(que limita el tamao de cada actualizacin de poltica, previniendo los colapsos que sufre A2C.) Tj
+-54.0 -261.0 Td
+/F1 10 Tf
+54.0 247.0 Td
+(La funcin de prdida clipeada es:) Tj
+-54.0 -247.0 Td
+/F1 10 Tf
+54.0 229.0 Td
+(L_CLIP\(?\) = E{[} min\(r_t * A_t, clip\(r_t, 1-?, 1+?\) * A_t\) {]}) Tj
+-54.0 -229.0 Td
+/F1 10 Tf
+54.0 211.0 Td
+(strut) Tj
+-54.0 -211.0 Td
+/F1 10 Tf
+54.0 193.0 Td
+(donde r_t = ?_?\(a_ttextbar s_t\) / ?_?_old\(a_ttextbar s_t\) \(ratio de probabilidades\)) Tj
+-54.0 -193.0 Td
+/F1 10 Tf
+54.0 175.0 Td
+(A_t = ventaja GAE en el paso t) Tj
+-54.0 -175.0 Td
+/F1 10 Tf
+54.0 157.0 Td
+(? = 0.2 \(hiperparmetro de clipping\)) Tj
+-54.0 -157.0 Td
+/F1 10 Tf
+54.0 139.0 Td
+(La Estimacin de Ventaja Generalizada \(GAE, Schulman et al., 2015\) usa un parmetro ? para) Tj
+-54.0 -139.0 Td
+/F1 10 Tf
+54.0 125.0 Td
+(interpolar entre retornos de un paso \(alta sesgo, baja varianza\) y retornos de Monte Carlo \(bajo) Tj
+-54.0 -125.0 Td
+/F1 10 Tf
+54.0 111.0 Td
+(sesgo, alta varianza\):) Tj
+-54.0 -111.0 Td
+/F1 10 Tf
+54.0 93.0 Td
+(# GAE  Generalized Advantage Estimation) Tj
+-54.0 -93.0 Td
+/F1 10 Tf
+54.0 75.0 Td
+(delta_t = r_t + ? * V\(s_{t+1}\) - V\(s_t\) \(TD error\)) Tj
+-54.0 -75.0 Td
+ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 17 0 R >>
+endobj
+17 0 obj
+<< /Length 3730 >>
+stream
+BT
+/F1 10 Tf
+54.0 788.0 Td
+(A_t^{}GAE = ?_{l?0} \(??\)^{}l * delta_{t+l} \(suma ponderada exponencial\)) Tj
+-54.0 -788.0 Td
+/F1 10 Tf
+54.0 770.0 Td
+(strut) Tj
+-54.0 -770.0 Td
+/F1 10 Tf
+54.0 752.0 Td
+(# Implementacin vectorizada \(backward pass\)) Tj
+-54.0 -752.0 Td
+/F1 10 Tf
+54.0 734.0 Td
+(gae = 0) Tj
+-54.0 -734.0 Td
+/F1 10 Tf
+54.0 716.0 Td
+(for t in reversed\(range\(T\)\):) Tj
+-54.0 -716.0 Td
+/F1 10 Tf
+54.0 698.0 Td
+(delta = rewards{[}t{]} + gamma * values{[}t+1{]} * \(1-dones{[}t{]}\) - values{[}t{]}) Tj
+-54.0 -698.0 Td
+/F1 10 Tf
+54.0 680.0 Td
+(gae = delta + gamma * lam * \(1-dones{[}t{]}\) * gae) Tj
+-54.0 -680.0 Td
+/F1 10 Tf
+54.0 662.0 Td
+(advantages{[}t{]} = gae) Tj
+-54.0 -662.0 Td
+/F1 10 Tf
+54.0 644.0 Td
+(returns = advantages + values{[}:-1{]}) Tj
+-54.0 -644.0 Td
+/F1 12 Tf
+54.0 626.0 Td
+(3.3 Las 8 Mejoras Algortmicas de PPO-GAE sobre A2C) Tj
+-54.0 -626.0 Td
+/F1 10 Tf
+54.0 606.0 Td
+(La siguiente tabla resume las 8 mejoras implementadas en PPO-GAE respecto al baseline A2C:) Tj
+-54.0 -606.0 Td
+/F1 10 Tf
+54.0 588.0 Td
+(>{raggedrightarraybackslash}p{\(columnwidth - 6tabcolsep\) * real{0.0621}}) Tj
+-54.0 -588.0 Td
+/F1 10 Tf
+54.0 570.0 Td
+(>{raggedrightarraybackslash}p{\(columnwidth - 6tabcolsep\) * real{0.1931}}) Tj
+-54.0 -570.0 Td
+/F1 10 Tf
+54.0 552.0 Td
+(>{raggedrightarraybackslash}p{\(columnwidth - 6tabcolsep\) * real{0.4414}}) Tj
+-54.0 -552.0 Td
+/F1 10 Tf
+54.0 534.0 Td
+(>{raggedrightarraybackslash}p{\(columnwidth - 6tabcolsep\) * real{0.2897}}@{}}) Tj
+-54.0 -534.0 Td
+/F1 10 Tf
+54.0 516.0 Td
+(noalign{}) Tj
+-54.0 -516.0 Td
+/F1 10 Tf
+54.0 498.0 Td
+(#) Tj
+-54.0 -498.0 Td
+/F1 10 Tf
+54.0 480.0 Td
+(| raggedright) Tj
+-54.0 -480.0 Td
+/F1 10 Tf
+54.0 462.0 Td
+(Mejora) Tj
+-54.0 -462.0 Td
+/F1 10 Tf
+54.0 444.0 Td
+(| raggedright) Tj
+-54.0 -444.0 Td
+/F1 10 Tf
+54.0 426.0 Td
+(Descripcin) Tj
+-54.0 -426.0 Td
+/F1 10 Tf
+54.0 408.0 Td
+(| raggedright) Tj
+-54.0 -408.0 Td
+/F1 10 Tf
+54.0 390.0 Td
+(Impacto) Tj
+-54.0 -390.0 Td
+/F1 10 Tf
+54.0 372.0 Td
+(noalign{}) Tj
+-54.0 -372.0 Td
+/F1 10 Tf
+54.0 354.0 Td
+(endhead) Tj
+-54.0 -354.0 Td
+/F1 10 Tf
+54.0 336.0 Td
+(noalign{}) Tj
+-54.0 -336.0 Td
+/F1 10 Tf
+54.0 318.0 Td
+(endlastfoot) Tj
+-54.0 -318.0 Td
+/F1 10 Tf
+54.0 300.0 Td
+(1 | PPO Clipping \(?=0.2\) | Acota las actualizaciones de poltica mediante ratio clipeado |) Tj
+-54.0 -300.0 Td
+/F1 10 Tf
+54.0 286.0 Td
+(Previene colapsos de poltica) Tj
+-54.0 -286.0 Td
+/F1 10 Tf
+54.0 268.0 Td
+(2 | GAE \(?=0.95\) | Estimacin de ventaja exponencialmente ponderada | Reduce varianza de) Tj
+-54.0 -268.0 Td
+/F1 10 Tf
+54.0 254.0 Td
+(gradiente vs n-step) Tj
+-54.0 -254.0 Td
+/F1 10 Tf
+54.0 236.0 Td
+(3 | Reward Normalization | RunningMeanStd \(algoritmo de Welford\) online | Estabiliza la seal de) Tj
+-54.0 -236.0 Td
+/F1 10 Tf
+54.0 222.0 Td
+(recompensa) Tj
+-54.0 -222.0 Td
+/F1 10 Tf
+54.0 204.0 Td
+(4 | Gradient Clipping \(0.5\) | Norma mxima del gradiente en actor y crtico | Previene) Tj
+-54.0 -204.0 Td
+/F1 10 Tf
+54.0 190.0 Td
+(divergencia de parmetros) Tj
+-54.0 -190.0 Td
+/F1 10 Tf
+54.0 172.0 Td
+(5 | Entropy Decay \(0.05?0.01\) | Decaimiento lineal del coeficiente de entropa | Explora ms al) Tj
+-54.0 -172.0 Td
+/F1 10 Tf
+54.0 158.0 Td
+(inicio, explota al final) Tj
+-54.0 -158.0 Td
+/F1 10 Tf
+54.0 140.0 Td
+(6 | Multi-Epoch Updates \(K=4\) | 4 pocas PPO por rollout con mini-batches | Reutiliza 4 cada) Tj
+-54.0 -140.0 Td
+/F1 10 Tf
+54.0 126.0 Td
+(experiencia) Tj
+-54.0 -126.0 Td
+/F1 10 Tf
+54.0 108.0 Td
+(7 | Optimizadores separados | Actor lr=3e-4 vs Crtico lr=1e-3 | El crtico aprende ms rpido) Tj
+-54.0 -108.0 Td
+/F1 10 Tf
+54.0 90.0 Td
+(8 | Curriculum Learning | 3 etapas de demanda: 30%?60%?100% | Mitiga el cold-start problem) Tj
+-54.0 -90.0 Td
+/F1 10 Tf
+54.0 72.0 Td
+(# Prdida PPO completa) Tj
+-54.0 -72.0 Td
+ET
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 19 0 R >>
+endobj
+19 0 obj
+<< /Length 3958 >>
+stream
+BT
+/F1 10 Tf
+54.0 788.0 Td
+(loss_clip = -torch.min\(ratio * adv, clipped_ratio * adv\).mean\(\)) Tj
+-54.0 -788.0 Td
+/F1 10 Tf
+54.0 770.0 Td
+(loss_vf = F.mse_loss\(values, returns\) # + VF clipping PPO-style) Tj
+-54.0 -770.0 Td
+/F1 10 Tf
+54.0 752.0 Td
+(loss_entropy = -dist_entropy.mean\(\)) Tj
+-54.0 -752.0 Td
+/F1 10 Tf
+54.0 734.0 Td
+(strut) Tj
+-54.0 -734.0 Td
+/F1 10 Tf
+54.0 716.0 Td
+(loss = loss_clip + c_v * loss_vf + c_e * loss_entropy) Tj
+-54.0 -716.0 Td
+/F1 10 Tf
+54.0 698.0 Td
+(strut) Tj
+-54.0 -698.0 Td
+/F1 10 Tf
+54.0 680.0 Td
+(# KL Early Stopping: abortar epoch si KL textgreater{} kl_target) Tj
+-54.0 -680.0 Td
+/F1 10 Tf
+54.0 662.0 Td
+(approx_kl = \(old_log_probs - new_log_probs\).mean\(\).item\(\)) Tj
+-54.0 -662.0 Td
+/F1 10 Tf
+54.0 644.0 Td
+(if approx_kl textgreater{} kl_target: break) Tj
+-54.0 -644.0 Td
+/F1 12 Tf
+54.0 626.0 Td
+(3.4 Arquitectura de Red Neuronal  SharedActorCritic) Tj
+-54.0 -626.0 Td
+/F1 10 Tf
+54.0 606.0 Td
+(Ambos algoritmos comparten la misma arquitectura de red neuronal \(models/actor_critic.py\). El) Tj
+-54.0 -606.0 Td
+/F1 10 Tf
+54.0 592.0 Td
+(tronco compartido extrae caractersticas del estado; a partir de l se bifurcan las 16 cabezas) Tj
+-54.0 -592.0 Td
+/F1 10 Tf
+54.0 578.0 Td
+(del actor \(una por interseccin\) y la cabeza del crtico:) Tj
+-54.0 -578.0 Td
+/F1 10 Tf
+54.0 560.0 Td
+(class SharedActorCritic\(nn.Module\):) Tj
+-54.0 -560.0 Td
+/F1 10 Tf
+54.0 542.0 Td
+(# Tronco compartido: 144 ? 256 ? 256) Tj
+-54.0 -542.0 Td
+/F1 10 Tf
+54.0 524.0 Td
+(self.trunk = nn.Sequential\() Tj
+-54.0 -524.0 Td
+/F1 10 Tf
+54.0 506.0 Td
+(nn.Linear\(144, 256\), nn.ReLU\(\),) Tj
+-54.0 -506.0 Td
+/F1 10 Tf
+54.0 488.0 Td
+(nn.Linear\(256, 256\), nn.ReLU\(\)) Tj
+-54.0 -488.0 Td
+/F1 10 Tf
+54.0 470.0 Td
+(\)) Tj
+-54.0 -470.0 Td
+/F1 10 Tf
+54.0 452.0 Td
+(# 16 cabezas independientes del actor \(una por interseccin\)) Tj
+-54.0 -452.0 Td
+/F1 10 Tf
+54.0 434.0 Td
+(self.actor_heads = nn.ModuleList\({[}) Tj
+-54.0 -434.0 Td
+/F1 10 Tf
+54.0 416.0 Td
+(nn.Linear\(256, 4\) for _ in range\(16\)) Tj
+-54.0 -416.0 Td
+/F1 10 Tf
+54.0 398.0 Td
+({]}\)) Tj
+-54.0 -398.0 Td
+/F1 10 Tf
+54.0 380.0 Td
+(# Cabeza del crtico: 256 ? 128 ? 1) Tj
+-54.0 -380.0 Td
+/F1 10 Tf
+54.0 362.0 Td
+(self.critic = nn.Sequential\() Tj
+-54.0 -362.0 Td
+/F1 10 Tf
+54.0 344.0 Td
+(nn.Linear\(256, 128\), nn.ReLU\(\), nn.Linear\(128, 1\)) Tj
+-54.0 -344.0 Td
+/F1 10 Tf
+54.0 326.0 Td
+(\)) Tj
+-54.0 -326.0 Td
+/F1 10 Tf
+54.0 308.0 Td
+(strut) Tj
+-54.0 -308.0 Td
+/F1 10 Tf
+54.0 290.0 Td
+(def forward\(self, obs\):) Tj
+-54.0 -290.0 Td
+/F1 10 Tf
+54.0 272.0 Td
+(shared = self.trunk\(obs\) # R^{}256) Tj
+-54.0 -272.0 Td
+/F1 10 Tf
+54.0 254.0 Td
+(dists = {[}Categorical\(logits=h\(shared\)\) # 16 distribuciones) Tj
+-54.0 -254.0 Td
+/F1 10 Tf
+54.0 236.0 Td
+(for h in self.actor_heads{]}) Tj
+-54.0 -236.0 Td
+/F1 10 Tf
+54.0 218.0 Td
+(value = self.critic\(shared\).squeeze\(-1\) # escalar V\(s\)) Tj
+-54.0 -218.0 Td
+/F1 10 Tf
+54.0 200.0 Td
+(return dists, value) Tj
+-54.0 -200.0 Td
+/F1 10 Tf
+54.0 182.0 Td
+(Parmetros totales: textasciitilde180K. Inicializacin ortogonal con ganancias diferenciadas para) Tj
+-54.0 -182.0 Td
+/F1 10 Tf
+54.0 168.0 Td
+(actor \(0.01\) y crtico \(1.0\). El forward pass produce 16 distribuciones categricas) Tj
+-54.0 -168.0 Td
+/F1 10 Tf
+54.0 154.0 Td
+(independientes sobre las que se muestrea una accin por interseccin.) Tj
+-54.0 -154.0 Td
+/F1 12 Tf
+54.0 136.0 Td
+(3.5 Ciclo de Aprendizaje Actor-Crtico) Tj
+-54.0 -136.0 Td
+/F1 10 Tf
+54.0 116.0 Td
+(Ambos mtodos \(A2C y PPO-GAE\) pertenecen a la familia actor-crtico. Esto significa que el modelo) Tj
+-54.0 -116.0 Td
+/F1 10 Tf
+54.0 102.0 Td
+(aprende dos funciones en paralelo: el actor decide qu accin tomar \(qu fase de semforo activar) Tj
+-54.0 -102.0 Td
+/F1 10 Tf
+54.0 88.0 Td
+(en cada interseccin\), mientras que el crtico estima el valor esperado del estado actual, es) Tj
+-54.0 -88.0 Td
+/F1 10 Tf
+54.0 74.0 Td
+(decir, cunta recompensa acumulada puede esperarse desde ese punto.) Tj
+-54.0 -74.0 Td
+ET
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 21 0 R >>
+endobj
+21 0 obj
+<< /Length 2047 >>
+stream
+BT
+/F1 10 Tf
+54.0 788.0 Td
+(El ciclo de aprendizaje sigue los siguientes pasos: \(1\) el agente recibe el estado del entorno) Tj
+-54.0 -788.0 Td
+/F1 10 Tf
+54.0 774.0 Td
+(\(colas + fases + tiempo\); \(2\) el actor selecciona una accin \(fase por interseccin\); \(3\) el) Tj
+-54.0 -774.0 Td
+/F1 10 Tf
+54.0 760.0 Td
+(entorno simula el trfico y devuelve una recompensa; \(4\) el crtico estima el valor V\(s\); \(5\) se) Tj
+-54.0 -760.0 Td
+/F1 10 Tf
+54.0 746.0 Td
+(calcula la ventaja A\(s,a\) que mide cunto mejor o peor fue la accin respecto a lo esperado; \(6\)) Tj
+-54.0 -746.0 Td
+/F1 10 Tf
+54.0 732.0 Td
+(tanto el actor como el crtico se actualizan usando el gradiente de sus respectivas funciones de) Tj
+-54.0 -732.0 Td
+/F1 10 Tf
+54.0 718.0 Td
+(prdida. El nuevo estado resultante reinicia el ciclo.) Tj
+-54.0 -718.0 Td
+/F1 10 Tf
+54.0 700.0 Td
+(La diferencia principal entre A2C y PPO-GAE radica en el paso de actualizacin: A2C aplica el) Tj
+-54.0 -700.0 Td
+/F1 10 Tf
+54.0 686.0 Td
+(gradiente de poltica directamente sobre la ventaja estimada, lo que puede generar) Tj
+-54.0 -686.0 Td
+/F1 10 Tf
+54.0 672.0 Td
+(actualizaciones bruscas en espacios de accin de alta dimensin. PPO introduce un trmino de) Tj
+-54.0 -672.0 Td
+/F1 10 Tf
+54.0 658.0 Td
+(clipping que impide que la nueva poltica se aleje demasiado de la anterior, mientras que GAE) Tj
+-54.0 -658.0 Td
+/F1 10 Tf
+54.0 644.0 Td
+(suaviza la estimacin de ventaja combinando retornos de distintos horizontes temporales para) Tj
+-54.0 -644.0 Td
+/F1 10 Tf
+54.0 630.0 Td
+(equilibrar sesgo y varianza.) Tj
+-54.0 -630.0 Td
+/F1 10 Tf
+54.0 612.0 Td
+(Figura 0c: Diagrama conceptual del ciclo de aprendizaje actor-crtico para control adaptativo de) Tj
+-54.0 -612.0 Td
+/F1 10 Tf
+54.0 598.0 Td
+(semforos  Estado ? Actor ? Accin ? Entorno ? Crtico ? Ventaja ? Actualizacin \(guardado en) Tj
+-54.0 -598.0 Td
+/F1 10 Tf
+54.0 584.0 Td
+(results/diagrama_actor_critico.png\)) Tj
+-54.0 -584.0 Td
+/F1 9 Tf
+66.0 566.0 Td
+([Figura incluida en el proyecto: figures/image9.png]) Tj
+-66.0 -566.0 Td
+ET
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 23 0 R >>
+endobj
+23 0 obj
+<< /Length 3132 >>
+stream
+BT
+/F1 16 Tf
+54.0 788.0 Td
+(Resumen de Tcnicas y Configuracin Experimental) Tj
+-54.0 -788.0 Td
+/F1 10 Tf
+54.0 755.0 Td
+(>{raggedrightarraybackslash}p{\(columnwidth - 8tabcolsep\) * real{0.1028}}) Tj
+-54.0 -755.0 Td
+/F1 10 Tf
+54.0 737.0 Td
+(>{raggedrightarraybackslash}p{\(columnwidth - 8tabcolsep\) * real{0.2523}}) Tj
+-54.0 -737.0 Td
+/F1 10 Tf
+54.0 719.0 Td
+(>{raggedrightarraybackslash}p{\(columnwidth - 8tabcolsep\) * real{0.2523}}) Tj
+-54.0 -719.0 Td
+/F1 10 Tf
+54.0 701.0 Td
+(>{raggedrightarraybackslash}p{\(columnwidth - 8tabcolsep\) * real{0.1776}}) Tj
+-54.0 -701.0 Td
+/F1 10 Tf
+54.0 683.0 Td
+(>{raggedrightarraybackslash}p{\(columnwidth - 8tabcolsep\) * real{0.1963}}@{}}) Tj
+-54.0 -683.0 Td
+/F1 10 Tf
+54.0 665.0 Td
+(noalign{}) Tj
+-54.0 -665.0 Td
+/F1 10 Tf
+54.0 647.0 Td
+(Fase) Tj
+-54.0 -647.0 Td
+/F1 10 Tf
+54.0 629.0 Td
+(| raggedright) Tj
+-54.0 -629.0 Td
+/F1 10 Tf
+54.0 611.0 Td
+(Algoritmo) Tj
+-54.0 -611.0 Td
+/F1 10 Tf
+54.0 593.0 Td
+(| raggedright) Tj
+-54.0 -593.0 Td
+/F1 10 Tf
+54.0 575.0 Td
+(Entorno) Tj
+-54.0 -575.0 Td
+/F1 10 Tf
+54.0 557.0 Td
+(| raggedright) Tj
+-54.0 -557.0 Td
+/F1 10 Tf
+54.0 539.0 Td
+(Updates) Tj
+-54.0 -539.0 Td
+/F1 10 Tf
+54.0 521.0 Td
+(| raggedright) Tj
+-54.0 -521.0 Td
+/F1 10 Tf
+54.0 503.0 Td
+(Envs paralelos) Tj
+-54.0 -503.0 Td
+/F1 10 Tf
+54.0 485.0 Td
+(noalign{}) Tj
+-54.0 -485.0 Td
+/F1 10 Tf
+54.0 467.0 Td
+(endhead) Tj
+-54.0 -467.0 Td
+/F1 10 Tf
+54.0 449.0 Td
+(noalign{}) Tj
+-54.0 -449.0 Td
+/F1 10 Tf
+54.0 431.0 Td
+(endlastfoot) Tj
+-54.0 -431.0 Td
+/F1 10 Tf
+54.0 413.0 Td
+(Fase 2 | A2C \(baseline\) | MultiIntersectionEnv 44 | 200 | 16) Tj
+-54.0 -413.0 Td
+/F1 10 Tf
+54.0 395.0 Td
+(Fase 3 | PPO-GAE \(v2 fixed\) | MultiIntersectionEnv 44 | 500 | 16) Tj
+-54.0 -395.0 Td
+/F1 10 Tf
+54.0 377.0 Td
+(Fase 4 | Evaluacin multi-semilla | MultiIntersectionEnv 44 | 5 seeds  20 eps | ) Tj
+-54.0 -377.0 Td
+/F1 10 Tf
+54.0 359.0 Td
+(Fase 4 | Hyperparameter Sweep | MultiIntersectionEnv 44 | 100/config | ) Tj
+-54.0 -359.0 Td
+/F1 10 Tf
+54.0 341.0 Td
+(Fase 5 | PPO + Curriculum | MultiIntersectionEnv 44 | 500 | 16) Tj
+-54.0 -341.0 Td
+/F1 12 Tf
+54.0 323.0 Td
+(4.1 Hiperparmetros Principales) Tj
+-54.0 -323.0 Td
+/F1 10 Tf
+54.0 303.0 Td
+(>{raggedrightarraybackslash}p{\(columnwidth - 4tabcolsep\) * real{0.3600}}) Tj
+-54.0 -303.0 Td
+/F1 10 Tf
+54.0 285.0 Td
+(>{raggedrightarraybackslash}p{\(columnwidth - 4tabcolsep\) * real{0.2400}}) Tj
+-54.0 -285.0 Td
+/F1 10 Tf
+54.0 267.0 Td
+(>{raggedrightarraybackslash}p{\(columnwidth - 4tabcolsep\) * real{0.3733}}@{}}) Tj
+-54.0 -267.0 Td
+/F1 10 Tf
+54.0 249.0 Td
+(noalign{}) Tj
+-54.0 -249.0 Td
+/F1 10 Tf
+54.0 231.0 Td
+(Parmetro) Tj
+-54.0 -231.0 Td
+/F1 10 Tf
+54.0 213.0 Td
+(| raggedright) Tj
+-54.0 -213.0 Td
+/F1 10 Tf
+54.0 195.0 Td
+(A2C) Tj
+-54.0 -195.0 Td
+/F1 10 Tf
+54.0 177.0 Td
+(| raggedright) Tj
+-54.0 -177.0 Td
+/F1 10 Tf
+54.0 159.0 Td
+(PPO-GAE) Tj
+-54.0 -159.0 Td
+/F1 10 Tf
+54.0 141.0 Td
+(noalign{}) Tj
+-54.0 -141.0 Td
+/F1 10 Tf
+54.0 123.0 Td
+(endhead) Tj
+-54.0 -123.0 Td
+/F1 10 Tf
+54.0 105.0 Td
+(noalign{}) Tj
+-54.0 -105.0 Td
+/F1 10 Tf
+54.0 87.0 Td
+(endlastfoot) Tj
+-54.0 -87.0 Td
+/F1 10 Tf
+54.0 69.0 Td
+(Factor de descuento ? | 0.99 | 0.99) Tj
+-54.0 -69.0 Td
+ET
+endstream
+endobj
+24 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 25 0 R >>
+endobj
+25 0 obj
+<< /Length 3258 >>
+stream
+BT
+/F1 10 Tf
+54.0 788.0 Td
+(GAE lambda ? |  \(n-step\) | 0.95) Tj
+-54.0 -788.0 Td
+/F1 10 Tf
+54.0 770.0 Td
+(PPO clip ? |  \(sin clip\) | 0.2) Tj
+-54.0 -770.0 Td
+/F1 10 Tf
+54.0 752.0 Td
+(Learning rate actor | 3e-4 | 3e-4 \(decay lineal\)) Tj
+-54.0 -752.0 Td
+/F1 10 Tf
+54.0 734.0 Td
+(Learning rate crtico | 3e-4 \(shared\) | 1e-3 \(separado\)) Tj
+-54.0 -734.0 Td
+/F1 10 Tf
+54.0 716.0 Td
+(pocas PPO por rollout | 1 | 4) Tj
+-54.0 -716.0 Td
+/F1 10 Tf
+54.0 698.0 Td
+(Mini-batch size |  | 256) Tj
+-54.0 -698.0 Td
+/F1 10 Tf
+54.0 680.0 Td
+(Rollout length N | 128 | 128) Tj
+-54.0 -680.0 Td
+/F1 10 Tf
+54.0 662.0 Td
+(Coef. entropa c_e | 0.01 \(esttico\) | 0.05?0.01 \(decay\)) Tj
+-54.0 -662.0 Td
+/F1 10 Tf
+54.0 644.0 Td
+(Coef. valor c_v | 0.5 | 0.5) Tj
+-54.0 -644.0 Td
+/F1 10 Tf
+54.0 626.0 Td
+(Grad clip max norm | 0.5 | 0.5) Tj
+-54.0 -626.0 Td
+/F1 10 Tf
+54.0 608.0 Td
+(KL target \(early stop\) |  | 0.02) Tj
+-54.0 -608.0 Td
+/F1 10 Tf
+54.0 590.0 Td
+(Warmup steps |  | 512 \(pre-seed normalizer\)) Tj
+-54.0 -590.0 Td
+/F1 12 Tf
+54.0 572.0 Td
+(4.2 Curriculum Learning \(Fase 5\)) Tj
+-54.0 -572.0 Td
+/F1 10 Tf
+54.0 552.0 Td
+(La Fase 5 incorpora un programador de curriculum \(utils/curriculum.py\) que escala progresivamente) Tj
+-54.0 -552.0 Td
+/F1 10 Tf
+54.0 538.0 Td
+(la demanda de trfico en tres etapas para evitar el cold-start problem:) Tj
+-54.0 -538.0 Td
+/F1 10 Tf
+54.0 520.0 Td
+(>{raggedrightarraybackslash}p{\(columnwidth - 6tabcolsep\) * real{0.1818}}) Tj
+-54.0 -520.0 Td
+/F1 10 Tf
+54.0 502.0 Td
+(>{raggedrightarraybackslash}p{\(columnwidth - 6tabcolsep\) * real{0.1818}}) Tj
+-54.0 -502.0 Td
+/F1 10 Tf
+54.0 484.0 Td
+(>{raggedrightarraybackslash}p{\(columnwidth - 6tabcolsep\) * real{0.2597}}) Tj
+-54.0 -484.0 Td
+/F1 10 Tf
+54.0 466.0 Td
+(>{raggedrightarraybackslash}p{\(columnwidth - 6tabcolsep\) * real{0.3506}}@{}}) Tj
+-54.0 -466.0 Td
+/F1 10 Tf
+54.0 448.0 Td
+(noalign{}) Tj
+-54.0 -448.0 Td
+/F1 10 Tf
+54.0 430.0 Td
+(Etapa) Tj
+-54.0 -430.0 Td
+/F1 10 Tf
+54.0 412.0 Td
+(| raggedright) Tj
+-54.0 -412.0 Td
+/F1 10 Tf
+54.0 394.0 Td
+(Demanda) Tj
+-54.0 -394.0 Td
+/F1 10 Tf
+54.0 376.0 Td
+(| raggedright) Tj
+-54.0 -376.0 Td
+/F1 10 Tf
+54.0 358.0 Td
+(Duracin) Tj
+-54.0 -358.0 Td
+/F1 10 Tf
+54.0 340.0 Td
+(| raggedright) Tj
+-54.0 -340.0 Td
+/F1 10 Tf
+54.0 322.0 Td
+(Umbral de avance) Tj
+-54.0 -322.0 Td
+/F1 10 Tf
+54.0 304.0 Td
+(noalign{}) Tj
+-54.0 -304.0 Td
+/F1 10 Tf
+54.0 286.0 Td
+(endhead) Tj
+-54.0 -286.0 Td
+/F1 10 Tf
+54.0 268.0 Td
+(noalign{}) Tj
+-54.0 -268.0 Td
+/F1 10 Tf
+54.0 250.0 Td
+(endlastfoot) Tj
+-54.0 -250.0 Td
+/F1 10 Tf
+54.0 232.0 Td
+(Etapa 1 | 30% | 150 updates | reward promedio textless{} -5.5) Tj
+-54.0 -232.0 Td
+/F1 10 Tf
+54.0 214.0 Td
+(Etapa 2 | 60% | 150 updates | reward promedio textless{} -3.5) Tj
+-54.0 -214.0 Td
+/F1 10 Tf
+54.0 196.0 Td
+(Etapa 3 | 100% | remaining updates | ) Tj
+-54.0 -196.0 Td
+/F1 9 Tf
+66.0 178.0 Td
+([Figura incluida en el proyecto: figures/image11.png]) Tj
+-66.0 -178.0 Td
+/F1 10 Tf
+54.0 160.0 Td
+(Figura 4.2: Fase 5  Progresin de demanda del curriculum \(simulada\). El scheduler avanza de) Tj
+-54.0 -160.0 Td
+/F1 10 Tf
+54.0 146.0 Td
+(Etapa 1 \(30%\) a Etapa 2 \(60%\) y Etapa 3 \(100%\) segn el presupuesto de actualizaciones o el) Tj
+-54.0 -146.0 Td
+/F1 10 Tf
+54.0 132.0 Td
+(umbral de recompensa.) Tj
+-54.0 -132.0 Td
+ET
+endstream
+endobj
+26 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 27 0 R >>
+endobj
+27 0 obj
+<< /Length 4297 >>
+stream
+BT
+/F1 16 Tf
+54.0 788.0 Td
+(Resultados y Grficos de Entrenamiento) Tj
+-54.0 -788.0 Td
+/F1 12 Tf
+54.0 755.0 Td
+(5.1 Curvas de Entrenamiento  PPO-GAE \(6 mtricas\)) Tj
+-54.0 -755.0 Td
+/F1 10 Tf
+54.0 735.0 Td
+(Los grficos de entrenamiento PPO-GAE muestran la evolucin de seis mtricas simultneas a lo) Tj
+-54.0 -735.0 Td
+/F1 10 Tf
+54.0 721.0 Td
+(largo de 500 iteraciones de actualizacin:) Tj
+-54.0 -721.0 Td
+/F1 9 Tf
+66.0 703.0 Td
+([Figura incluida en el proyecto: figures/image6.png]) Tj
+-66.0 -703.0 Td
+/F1 10 Tf
+54.0 685.0 Td
+(Figura 1: Curvas de entrenamiento PPO-GAE  Policy Loss, Value Loss, Entropa, KL Divergence,) Tj
+-54.0 -685.0 Td
+/F1 10 Tf
+54.0 671.0 Td
+(Explained Variance, Reward por update) Tj
+-54.0 -671.0 Td
+/F1 10 Tf
+54.0 653.0 Td
+(Descripcin de las curvas observadas:) Tj
+-54.0 -653.0 Td
+/F1 10 Tf
+64.0 635.0 Td
+() Tj
+-64.0 -635.0 Td
+/F1 10 Tf
+54.0 617.0 Td
+(Policy Loss: desciende progresivamente a lo largo del entrenamiento, con oscilaciones contenidas) Tj
+-54.0 -617.0 Td
+/F1 10 Tf
+54.0 603.0 Td
+(por el clipping PPO \(?=0.2\).) Tj
+-54.0 -603.0 Td
+/F1 10 Tf
+64.0 585.0 Td
+() Tj
+-64.0 -585.0 Td
+/F1 10 Tf
+54.0 567.0 Td
+(Value Loss: disminuye indicando que el crtico mejora su estimacin de V\(s\); la curva se) Tj
+-54.0 -567.0 Td
+/F1 10 Tf
+54.0 553.0 Td
+(estabiliza alrededor del update 300.) Tj
+-54.0 -553.0 Td
+/F1 10 Tf
+64.0 535.0 Td
+() Tj
+-64.0 -535.0 Td
+/F1 10 Tf
+54.0 517.0 Td
+(Entropa: decae linealmente de 0.05 a 0.01, siguiendo el schedule programado. Exploracin alta en) Tj
+-54.0 -517.0 Td
+/F1 10 Tf
+54.0 503.0 Td
+(las primeras etapas, explotacin creciente al final.) Tj
+-54.0 -503.0 Td
+/F1 10 Tf
+64.0 485.0 Td
+() Tj
+-64.0 -485.0 Td
+/F1 10 Tf
+54.0 467.0 Td
+(KL Divergence: se mantiene por debajo del umbral de 0.02 en la mayora de las pocas; cuando) Tj
+-54.0 -467.0 Td
+/F1 10 Tf
+54.0 453.0 Td
+(supera el threshold, el early stopping aborta la epoch.) Tj
+-54.0 -453.0 Td
+/F1 10 Tf
+64.0 435.0 Td
+() Tj
+-64.0 -435.0 Td
+/F1 10 Tf
+54.0 417.0 Td
+(Explained Variance: aumenta positivamente, indicando que el crtico explica una fraccin) Tj
+-54.0 -417.0 Td
+/F1 10 Tf
+54.0 403.0 Td
+(creciente de la varianza en los retornos observados.) Tj
+-54.0 -403.0 Td
+/F1 10 Tf
+64.0 385.0 Td
+() Tj
+-64.0 -385.0 Td
+/F1 10 Tf
+54.0 367.0 Td
+(Reward episdico: mejora sostenida desde valores iniciales muy negativos hasta converger cerca de) Tj
+-54.0 -367.0 Td
+/F1 10 Tf
+54.0 353.0 Td
+(-534 \(media sobre 500 updates finales\).) Tj
+-54.0 -353.0 Td
+/F1 12 Tf
+54.0 335.0 Td
+(5.2 Curvas de Entrenamiento  A2C \(Baseline, Fase 2\)) Tj
+-54.0 -335.0 Td
+/F1 9 Tf
+66.0 315.0 Td
+([Figura incluida en el proyecto: figures/image5.png]) Tj
+-66.0 -315.0 Td
+/F1 10 Tf
+54.0 297.0 Td
+(Figura 2: Curvas de entrenamiento A2C  Policy Loss, Value Loss, Entropa, Reward por update) Tj
+-54.0 -297.0 Td
+/F1 10 Tf
+54.0 279.0 Td
+(Las curvas de A2C muestran alta varianza en el reward episdico \(std = 303.62\) y ausencia de) Tj
+-54.0 -279.0 Td
+/F1 10 Tf
+54.0 265.0 Td
+(convergencia estable, lo que contrasta con la estabilidad de PPO-GAE \(std = 5.32\). Esta) Tj
+-54.0 -265.0 Td
+/F1 10 Tf
+54.0 251.0 Td
+(diferencia emprica vlida la necesidad de las 8 mejoras algortmicas implementadas en PPO-GAE.) Tj
+-54.0 -251.0 Td
+/F1 12 Tf
+54.0 233.0 Td
+(5.3 Comparacin A2C vs PPO-GAE) Tj
+-54.0 -233.0 Td
+/F1 9 Tf
+66.0 213.0 Td
+([Figura incluida en el proyecto: figures/image3.png]) Tj
+-66.0 -213.0 Td
+/F1 10 Tf
+54.0 195.0 Td
+(Figura 3: Comparacin directa de curvas de entrenamiento A2C vs PPO-GAE) Tj
+-54.0 -195.0 Td
+/F1 12 Tf
+54.0 177.0 Td
+(5.4 Comparacin contra Controladores de Referencia \(Fase 4\)) Tj
+-54.0 -177.0 Td
+/F1 10 Tf
+54.0 157.0 Td
+(La evaluacin final compara PPO-GAE contra cinco controladores en 5 semillas  20 episodios de) Tj
+-54.0 -157.0 Td
+/F1 10 Tf
+54.0 143.0 Td
+(evaluacin:) Tj
+-54.0 -143.0 Td
+/F1 10 Tf
+54.0 125.0 Td
+(>{raggedrightarraybackslash}p{\(columnwidth - 8tabcolsep\) * real{0.2100}}) Tj
+-54.0 -125.0 Td
+/F1 10 Tf
+54.0 107.0 Td
+(>{raggedrightarraybackslash}p{\(columnwidth - 8tabcolsep\) * real{0.1900}}) Tj
+-54.0 -107.0 Td
+/F1 10 Tf
+54.0 89.0 Td
+(>{raggedrightarraybackslash}p{\(columnwidth - 8tabcolsep\) * real{0.2100}}) Tj
+-54.0 -89.0 Td
+/F1 10 Tf
+54.0 71.0 Td
+(>{raggedrightarraybackslash}p{\(columnwidth - 8tabcolsep\) * real{0.1700}}) Tj
+-54.0 -71.0 Td
+ET
+endstream
+endobj
+28 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 29 0 R >>
+endobj
+29 0 obj
+<< /Length 3419 >>
+stream
+BT
+/F1 10 Tf
+54.0 788.0 Td
+(>{raggedrightarraybackslash}p{\(columnwidth - 8tabcolsep\) * real{0.2000}}@{}}) Tj
+-54.0 -788.0 Td
+/F1 10 Tf
+54.0 770.0 Td
+(noalign{}) Tj
+-54.0 -770.0 Td
+/F1 10 Tf
+54.0 752.0 Td
+(Controlador) Tj
+-54.0 -752.0 Td
+/F1 10 Tf
+54.0 734.0 Td
+(| raggedright) Tj
+-54.0 -734.0 Td
+/F1 10 Tf
+54.0 716.0 Td
+(Reward Medio) Tj
+-54.0 -716.0 Td
+/F1 10 Tf
+54.0 698.0 Td
+(| raggedright) Tj
+-54.0 -698.0 Td
+/F1 10 Tf
+54.0 680.0 Td
+(Desv. Estndar) Tj
+-54.0 -680.0 Td
+/F1 10 Tf
+54.0 662.0 Td
+(| raggedright) Tj
+-54.0 -662.0 Td
+/F1 10 Tf
+54.0 644.0 Td
+(Cola Media) Tj
+-54.0 -644.0 Td
+/F1 10 Tf
+54.0 626.0 Td
+(| raggedright) Tj
+-54.0 -626.0 Td
+/F1 10 Tf
+54.0 608.0 Td
+(Tiempo Espera) Tj
+-54.0 -608.0 Td
+/F1 10 Tf
+54.0 590.0 Td
+(noalign{}) Tj
+-54.0 -590.0 Td
+/F1 10 Tf
+54.0 572.0 Td
+(endhead) Tj
+-54.0 -572.0 Td
+/F1 10 Tf
+54.0 554.0 Td
+(noalign{}) Tj
+-54.0 -554.0 Td
+/F1 10 Tf
+54.0 536.0 Td
+(endlastfoot) Tj
+-54.0 -536.0 Td
+/F1 10 Tf
+54.0 518.0 Td
+(Random Policy | -925.54 | 19.37 | 1.0154 | 2.7012) Tj
+-54.0 -518.0 Td
+/F1 10 Tf
+54.0 500.0 Td
+(Fixed-Time | -1008.83 | 12.85 | 1.1160 | 2.8513) Tj
+-54.0 -500.0 Td
+/F1 10 Tf
+54.0 482.0 Td
+(Actuated | -1879.52 | 10.27 | 1.9246 | 6.8586) Tj
+-54.0 -482.0 Td
+/F1 10 Tf
+54.0 464.0 Td
+(A2C \(Fase 2\) | -2539.90 | 303.62 | 1.9508 | 15.7683) Tj
+-54.0 -464.0 Td
+/F1 10 Tf
+54.0 446.0 Td
+(PPO-GAE \(v2 fixed\) | -534.55 | 5.32 | 0.6162 | 1.2619) Tj
+-54.0 -446.0 Td
+/F1 9 Tf
+66.0 428.0 Td
+([Figura incluida en el proyecto: figures/image1.png]) Tj
+-66.0 -428.0 Td
+/F1 10 Tf
+54.0 410.0 Td
+(Figura 4: Comparacin de reward medio con barras de error \(5 controladores\)) Tj
+-54.0 -410.0 Td
+/F1 9 Tf
+66.0 392.0 Td
+([Figura incluida en el proyecto: figures/image2.png]) Tj
+-66.0 -392.0 Td
+/F1 10 Tf
+54.0 374.0 Td
+(Figura 5: Comparacin de longitud media de colas vehiculares) Tj
+-54.0 -374.0 Td
+/F1 10 Tf
+54.0 356.0 Td
+(Anlisis de resultados:) Tj
+-54.0 -356.0 Td
+/F1 10 Tf
+64.0 338.0 Td
+() Tj
+-64.0 -338.0 Td
+/F1 10 Tf
+54.0 320.0 Td
+(PPO-GAE es el nico agente RL entrenado que supera a todas las heursticas \(1.73 mejor que) Tj
+-54.0 -320.0 Td
+/F1 10 Tf
+54.0 306.0 Td
+(Random, 2.42 mejor que Fixed-Time, 3.52 mejor que Actuated\).) Tj
+-54.0 -306.0 Td
+/F1 10 Tf
+64.0 288.0 Td
+() Tj
+-64.0 -288.0 Td
+/F1 10 Tf
+54.0 270.0 Td
+(PPO-GAE reduce la longitud de colas en un 77.4% respecto al controlador Actuated \(0.6162 vs) Tj
+-54.0 -270.0 Td
+/F1 10 Tf
+54.0 256.0 Td
+(1.9246\).) Tj
+-54.0 -256.0 Td
+/F1 10 Tf
+64.0 238.0 Td
+() Tj
+-64.0 -238.0 Td
+/F1 10 Tf
+54.0 220.0 Td
+(A2C falla en este problema: su reward medio de -2539.90 es peor que Random, lo que indica) Tj
+-54.0 -220.0 Td
+/F1 10 Tf
+54.0 206.0 Td
+(inestabilidad de optimizacin y no una falla de capacidad del modelo.) Tj
+-54.0 -206.0 Td
+/F1 10 Tf
+64.0 188.0 Td
+() Tj
+-64.0 -188.0 Td
+/F1 10 Tf
+54.0 170.0 Td
+(La estabilidad de PPO-GAE es notable: std = 5.32 frente a 303.62 de A2C, evidenciando el efecto) Tj
+-54.0 -170.0 Td
+/F1 10 Tf
+54.0 156.0 Td
+(estabilizador del clipping y el normalizado de recompensas.) Tj
+-54.0 -156.0 Td
+/F1 12 Tf
+54.0 138.0 Td
+(5.5 Distribucin multi-semilla PPO-GAE) Tj
+-54.0 -138.0 Td
+/F1 9 Tf
+66.0 118.0 Td
+([Figura incluida en el proyecto: figures/image4.png]) Tj
+-66.0 -118.0 Td
+/F1 10 Tf
+54.0 100.0 Td
+(Figura 6: Distribucin del reward de PPO-GAE sobre 5 semillas  20 episodios) Tj
+-54.0 -100.0 Td
+/F1 12 Tf
+54.0 82.0 Td
+(5.6 Comparacin Dinmica Paso a Paso \(Fase 4\)) Tj
+-54.0 -82.0 Td
+ET
+endstream
+endobj
+30 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 31 0 R >>
+endobj
+31 0 obj
+<< /Length 3643 >>
+stream
+BT
+/F1 10 Tf
+54.0 788.0 Td
+(Adems de las mtricas agregadas presentadas en la seccin 5.4, el notebook genera comparaciones) Tj
+-54.0 -788.0 Td
+/F1 10 Tf
+54.0 774.0 Td
+(dinmicas paso a paso de las cinco polticas sobre un mismo episodio de evaluacin \(seed=777, 120) Tj
+-54.0 -774.0 Td
+/F1 10 Tf
+54.0 760.0 Td
+(pasos\). Esta comparacin es importante porque las mtricas agregadas pueden ocultar fenmenos) Tj
+-54.0 -760.0 Td
+/F1 10 Tf
+54.0 746.0 Td
+(dinmicos: dos polticas con recompensa similar pueden mostrar perfiles de cola muy distintos o) Tj
+-54.0 -746.0 Td
+/F1 10 Tf
+54.0 732.0 Td
+(cambios de fase ms bruscos.) Tj
+-54.0 -732.0 Td
+/F1 10 Tf
+54.0 714.0 Td
+(Se comparan tres mtricas en funcin del paso del episodio: cola media \(congestin instantnea\),) Tj
+-54.0 -714.0 Td
+/F1 10 Tf
+54.0 700.0 Td
+(espera media \(acumulacin de demora\) y recompensa acumulada \(desempeo global\). Las cinco) Tj
+-54.0 -700.0 Td
+/F1 10 Tf
+54.0 686.0 Td
+(polticas evaluadas son: aleatoria, tiempo fijo, actuada por colas, A2C y PPO-GAE.) Tj
+-54.0 -686.0 Td
+/F1 10 Tf
+54.0 668.0 Td
+(Figura 7: Comparacin dinmica paso a paso  cola media, espera media y recompensa acumulada por) Tj
+-54.0 -668.0 Td
+/F1 10 Tf
+54.0 654.0 Td
+(paso de episodio para las cinco polticas) Tj
+-54.0 -654.0 Td
+/F1 10 Tf
+54.0 636.0 Td
+(El notebook tambin genera animaciones HTML comparativas de las tres polticas principales sobre) Tj
+-54.0 -636.0 Td
+/F1 10 Tf
+54.0 622.0 Td
+(el mismo episodio: poltica aleatoria \(antes del entrenamiento\), agente A2C entrenado y agente) Tj
+-54.0 -622.0 Td
+/F1 10 Tf
+54.0 608.0 Td
+(PPO-GAE entrenado. Las animaciones muestran luces verdes y rojas por fase, barras de cola) Tj
+-54.0 -608.0 Td
+/F1 10 Tf
+54.0 594.0 Td
+(relativa por direccin, recompensa acumulada, cola media, espera media y porcentaje de) Tj
+-54.0 -594.0 Td
+/F1 10 Tf
+54.0 580.0 Td
+(intersecciones que cambiaron de fase en cada paso.) Tj
+-54.0 -580.0 Td
+/F1 12 Tf
+54.0 562.0 Td
+(5.7 Interpretacin de la Poltica Aprendida) Tj
+-54.0 -562.0 Td
+/F1 10 Tf
+54.0 542.0 Td
+(Para evitar que el trabajo quede como una caja negra, el notebook incluye una seccin de) Tj
+-54.0 -542.0 Td
+/F1 10 Tf
+54.0 528.0 Td
+(interpretacin de decisiones que compara, para un mismo estado del entorno, cul es la direccin) Tj
+-54.0 -528.0 Td
+/F1 10 Tf
+54.0 514.0 Td
+(con mayor cola en cada interseccin, qu fase elige A2C y qu fase elige PPO-GAE. El estado de) Tj
+-54.0 -514.0 Td
+/F1 10 Tf
+54.0 500.0 Td
+(anlisis se genera avanzando 20 pasos con una poltica actuada para obtener colas ms) Tj
+-54.0 -500.0 Td
+/F1 10 Tf
+54.0 486.0 Td
+(representativas.) Tj
+-54.0 -486.0 Td
+/F1 10 Tf
+54.0 468.0 Td
+(Este anlisis permite responder si el agente aprendi una regla simple como ``dar verde a la) Tj
+-54.0 -468.0 Td
+/F1 10 Tf
+54.0 454.0 Td
+(direccin ms congestionada'', o si sus decisiones consideran efectos futuros, costos de cambio) Tj
+-54.0 -454.0 Td
+/F1 10 Tf
+54.0 440.0 Td
+(de fase y coordinacin global entre intersecciones adyacentes. Los valores estimados por el) Tj
+-54.0 -440.0 Td
+/F1 10 Tf
+54.0 426.0 Td
+(crtico \(V\(s\)\) de ambos agentes para el mismo estado permiten tambin comparar la calidad de sus) Tj
+-54.0 -426.0 Td
+/F1 10 Tf
+54.0 412.0 Td
+(estimaciones de valor.) Tj
+-54.0 -412.0 Td
+/F1 10 Tf
+54.0 394.0 Td
+(Figura 8: Mapa de calor comparativo  direccin con mayor cola vs fase elegida por A2C vs fase) Tj
+-54.0 -394.0 Td
+/F1 10 Tf
+54.0 380.0 Td
+(elegida por PPO-GAE para las 16 intersecciones \(guardado en results/interpretacion_politica.png\)) Tj
+-54.0 -380.0 Td
+/F1 9 Tf
+66.0 362.0 Td
+([Figura incluida en el proyecto: figures/image10.png]) Tj
+-66.0 -362.0 Td
+ET
+endstream
+endobj
+32 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 33 0 R >>
+endobj
+33 0 obj
+<< /Length 4409 >>
+stream
+BT
+/F1 16 Tf
+54.0 788.0 Td
+(Inconvenientes Encontrados y Soluciones) Tj
+-54.0 -788.0 Td
+/F1 12 Tf
+54.0 755.0 Td
+(6.1 Inestabilidad de A2C en Espacio de Accin de Alta Dimensin) Tj
+-54.0 -755.0 Td
+/F1 10 Tf
+54.0 735.0 Td
+(Inconveniente: El baseline A2C diverge en el entorno 44 con espacio MultiDiscrete\({[}4{]}16\).) Tj
+-54.0 -735.0 Td
+/F1 10 Tf
+54.0 721.0 Td
+(La ausencia de clipping permite actualizaciones de poltica arbitrariamente grandes, generando) Tj
+-54.0 -721.0 Td
+/F1 10 Tf
+54.0 707.0 Td
+(colapsos donde todas las distribuciones del actor convergen prematuramente a distribuciones) Tj
+-54.0 -707.0 Td
+/F1 10 Tf
+54.0 693.0 Td
+(deterministas subptimas. Esto explica el std = 303.62 en evaluacin final.) Tj
+-54.0 -693.0 Td
+/F1 10 Tf
+54.0 675.0 Td
+(Solucin: El mecanismo de PPO clipping \(? = 0.2\) junto con el decaimiento de entropa \(0.05?0.01\)) Tj
+-54.0 -675.0 Td
+/F1 10 Tf
+54.0 661.0 Td
+(resuelve el problema. Adicionalmente, se implement PPO-style value function clipping para) Tj
+-54.0 -661.0 Td
+/F1 10 Tf
+54.0 647.0 Td
+(prevenir actualizaciones destructivas tambin en el crtico:) Tj
+-54.0 -647.0 Td
+/F1 10 Tf
+54.0 629.0 Td
+(# VF Clipping PPO-style \(Mejora A2 de la versin v2\)) Tj
+-54.0 -629.0 Td
+/F1 10 Tf
+54.0 611.0 Td
+(values_clipped = values_old + torch.clamp\() Tj
+-54.0 -611.0 Td
+/F1 10 Tf
+54.0 593.0 Td
+(values - values_old, -self.clip_range_vf, self.clip_range_vf) Tj
+-54.0 -593.0 Td
+/F1 10 Tf
+54.0 575.0 Td
+(\)) Tj
+-54.0 -575.0 Td
+/F1 10 Tf
+54.0 557.0 Td
+(loss_vf1 = F.mse_loss\(values, returns\)) Tj
+-54.0 -557.0 Td
+/F1 10 Tf
+54.0 539.0 Td
+(loss_vf2 = F.mse_loss\(values_clipped, returns\)) Tj
+-54.0 -539.0 Td
+/F1 10 Tf
+54.0 521.0 Td
+(loss_vf = torch.max\(loss_vf1, loss_vf2\).mean\(\)) Tj
+-54.0 -521.0 Td
+/F1 12 Tf
+54.0 503.0 Td
+(6.2 Cold-Start Problem con Demanda de Trfico Completa) Tj
+-54.0 -503.0 Td
+/F1 10 Tf
+54.0 483.0 Td
+(Inconveniente: Iniciar el entrenamiento directamente con demanda al 100% gener lentitud de) Tj
+-54.0 -483.0 Td
+/F1 10 Tf
+54.0 469.0 Td
+(convergencia. El agente no descubri seales de recompensa positiva lo suficientemente rpido al) Tj
+-54.0 -469.0 Td
+/F1 10 Tf
+54.0 455.0 Td
+(comienzo del entrenamiento, quedando atrapado en regiones de baja recompensa.) Tj
+-54.0 -455.0 Td
+/F1 10 Tf
+54.0 437.0 Td
+(Solucin: Se implement Curriculum Learning en 3 etapas \(30%?60%?100% de demanda\) mediante la) Tj
+-54.0 -437.0 Td
+/F1 10 Tf
+54.0 423.0 Td
+(clase CurriculumScheduler \(utils/curriculum.py\). La demanda baja en la Fase 1 produce episodios) Tj
+-54.0 -423.0 Td
+/F1 10 Tf
+54.0 409.0 Td
+(con colas cortas y seales de recompensa ms informativas, acelerando el aprendizaje inicial:) Tj
+-54.0 -409.0 Td
+/F1 10 Tf
+54.0 391.0 Td
+(class CurriculumScheduler:) Tj
+-54.0 -391.0 Td
+/F1 10 Tf
+54.0 373.0 Td
+(stages = {[}) Tj
+-54.0 -373.0 Td
+/F1 10 Tf
+54.0 355.0 Td
+(\(0.30, 150, -5.5\), # 30% demanda, 150 updates, umbral -5.5) Tj
+-54.0 -355.0 Td
+/F1 10 Tf
+54.0 337.0 Td
+(\(0.60, 150, -3.5\), # 60% demanda, 150 updates, umbral -3.5) Tj
+-54.0 -337.0 Td
+/F1 10 Tf
+54.0 319.0 Td
+(\(1.00, None, None\), # 100% demanda, updates restantes) Tj
+-54.0 -319.0 Td
+/F1 10 Tf
+54.0 301.0 Td
+({]}) Tj
+-54.0 -301.0 Td
+/F1 10 Tf
+54.0 283.0 Td
+(strut) Tj
+-54.0 -283.0 Td
+/F1 10 Tf
+54.0 265.0 Td
+(def step\(self, avg_reward\):) Tj
+-54.0 -265.0 Td
+/F1 10 Tf
+54.0 247.0 Td
+(if self.current_stage textless{} len\(self.stages\) - 1:) Tj
+-54.0 -247.0 Td
+/F1 10 Tf
+54.0 229.0 Td
+(_, _, threshold = self.stages{[}self.current_stage{]}) Tj
+-54.0 -229.0 Td
+/F1 10 Tf
+54.0 211.0 Td
+(if avg_reward textgreater{} threshold: # mejora suficiente) Tj
+-54.0 -211.0 Td
+/F1 10 Tf
+54.0 193.0 Td
+(self.current_stage += 1) Tj
+-54.0 -193.0 Td
+/F1 10 Tf
+54.0 175.0 Td
+(return self.stages{[}self.current_stage{]}{[}0{]} # retorna demanda actual) Tj
+-54.0 -175.0 Td
+/F1 12 Tf
+54.0 157.0 Td
+(6.3 Normalizacin Incorrecta del Reward \(Bug F1/F2/F3 en v2\)) Tj
+-54.0 -157.0 Td
+/F1 10 Tf
+54.0 137.0 Td
+(Inconveniente: La primera versin de PPO \(ppo_v1\) presentaba tres bugs relacionados con la) Tj
+-54.0 -137.0 Td
+/F1 10 Tf
+54.0 123.0 Td
+(normalizacin de recompensas:) Tj
+-54.0 -123.0 Td
+/F1 10 Tf
+64.0 105.0 Td
+() Tj
+-64.0 -105.0 Td
+/F1 10 Tf
+54.0 87.0 Td
+(F1: RunningMeanStd no se restauraba correctamente desde checkpoints  se reiniciaba con) Tj
+-54.0 -87.0 Td
+/F1 10 Tf
+54.0 73.0 Td
+(estadsticas vacas al resumir el entrenamiento, desestabilizando el normalizado.) Tj
+-54.0 -73.0 Td
+ET
+endstream
+endobj
+34 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 35 0 R >>
+endobj
+35 0 obj
+<< /Length 3484 >>
+stream
+BT
+/F1 10 Tf
+64.0 788.0 Td
+() Tj
+-64.0 -788.0 Td
+/F1 10 Tf
+54.0 770.0 Td
+(F2: El reward normalizado \(interno\) se usaba para trackear el progreso del entrenamiento en lugar) Tj
+-54.0 -770.0 Td
+/F1 10 Tf
+54.0 756.0 Td
+(del reward crudo del episodio, haciendo imposible comparar runs.) Tj
+-54.0 -756.0 Td
+/F1 10 Tf
+64.0 738.0 Td
+() Tj
+-64.0 -738.0 Td
+/F1 10 Tf
+54.0 720.0 Td
+(F3: La lgica de "mejor modelo" comparaba con -inf, produciendo falsos positivos cuando el reward) Tj
+-54.0 -720.0 Td
+/F1 10 Tf
+54.0 706.0 Td
+(normalizado era exactamente 0.0 en los primeros pasos del warmup.) Tj
+-54.0 -706.0 Td
+/F1 10 Tf
+54.0 688.0 Td
+(Solucin \(ppo_v2 fixed\): Se persistieron las estadsticas del RunningMeanStd junto con el modelo) Tj
+-54.0 -688.0 Td
+/F1 10 Tf
+54.0 674.0 Td
+(en checkpoints. Se separ el tracking del reward crudo del normalizado. La condicin del mejor) Tj
+-54.0 -674.0 Td
+/F1 10 Tf
+54.0 660.0 Td
+(modelo se cambi a avg_r textless{} 0 para garantizar rewards negativos reales:) Tj
+-54.0 -660.0 Td
+/F1 10 Tf
+54.0 642.0 Td
+(# Fix F3: best-model gate) Tj
+-54.0 -642.0 Td
+/F1 10 Tf
+54.0 624.0 Td
+(if avg_raw_reward textless{} best_reward and avg_raw_reward textless{} 0:) Tj
+-54.0 -624.0 Td
+/F1 10 Tf
+54.0 606.0 Td
+(best_reward = avg_raw_reward) Tj
+-54.0 -606.0 Td
+/F1 10 Tf
+54.0 588.0 Td
+(save_checkpoint\(model, running_stats, update_step\)) Tj
+-54.0 -588.0 Td
+/F1 12 Tf
+54.0 570.0 Td
+(6.4 Accin MultiDiscrete y Compatibilidad con VecEnv) Tj
+-54.0 -570.0 Td
+/F1 10 Tf
+54.0 550.0 Td
+(Inconveniente: La combinacin de MultiDiscrete\({[}4{]}16\) con SyncVectorEnv de Gymnasium) Tj
+-54.0 -550.0 Td
+/F1 10 Tf
+54.0 536.0 Td
+(requiri cuidado especial en la forma de las acciones. Las acciones devueltas por el actor tienen) Tj
+-54.0 -536.0 Td
+/F1 10 Tf
+54.0 522.0 Td
+(forma \(n_envs, 16\); sin el reshape correcto, la vectorizacin emite excepciones de dimensin.) Tj
+-54.0 -522.0 Td
+/F1 10 Tf
+54.0 504.0 Td
+(Solucin: Se estandariz el manejo de acciones en el RolloutBuffer para almacenarlas siempre como) Tj
+-54.0 -504.0 Td
+/F1 10 Tf
+54.0 490.0 Td
+(\(T, N, 16\) y se aplanaron correctamente antes del paso por los entornos vectorizados:) Tj
+-54.0 -490.0 Td
+/F1 10 Tf
+54.0 472.0 Td
+(# Accin: shape \(n_envs, 16\) requerida por MultiDiscrete vectorizado) Tj
+-54.0 -472.0 Td
+/F1 10 Tf
+54.0 454.0 Td
+(actions_np = torch.stack\({[}dist.sample\(\) for dist in dists{]}, dim=-1\) # \(N, 16\)) Tj
+-54.0 -454.0 Td
+/F1 10 Tf
+54.0 436.0 Td
+(obs_next, rewards, dones, _, _ = vec_env.step\(actions_np.cpu\(\).numpy\(\)\)) Tj
+-54.0 -436.0 Td
+/F1 12 Tf
+54.0 418.0 Td
+(6.5 Dependencia Opcional de SUMO) Tj
+-54.0 -418.0 Td
+/F1 10 Tf
+54.0 398.0 Td
+(Inconveniente: El planteamiento inicial consideraba integrar el simulador SUMO para mayor) Tj
+-54.0 -398.0 Td
+/F1 10 Tf
+54.0 384.0 Td
+(realismo. SUMO requiere instalacin de binarios del sistema y sumo-rl, con alta variabilidad) Tj
+-54.0 -384.0 Td
+/F1 10 Tf
+54.0 370.0 Td
+(entre plataformas.) Tj
+-54.0 -370.0 Td
+/F1 10 Tf
+54.0 352.0 Td
+(Solucin: Se implement el entorno MultiIntersectionEnv como puro Python sin dependencia de SUMO,) Tj
+-54.0 -352.0 Td
+/F1 10 Tf
+54.0 338.0 Td
+(con una dinmica de Poisson suficientemente realista para demostrar las diferencias algortmicas.) Tj
+-54.0 -338.0 Td
+/F1 10 Tf
+54.0 324.0 Td
+(Se incluy un adaptador opcional sumo_adapter.py que funciona como drop-in replacement si SUMO) Tj
+-54.0 -324.0 Td
+/F1 10 Tf
+54.0 310.0 Td
+(est disponible, sin modificar el resto del cdigo.) Tj
+-54.0 -310.0 Td
+ET
+endstream
+endobj
+36 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 37 0 R >>
+endobj
+37 0 obj
+<< /Length 4340 >>
+stream
+BT
+/F1 16 Tf
+54.0 788.0 Td
+(Arquitectura del Proyecto) Tj
+-54.0 -788.0 Td
+/F1 12 Tf
+54.0 755.0 Td
+(7.1 Estructura General) Tj
+-54.0 -755.0 Td
+/F1 10 Tf
+54.0 735.0 Td
+(El proyecto est organizado en mdulos independientes que siguen una separacin clara de) Tj
+-54.0 -735.0 Td
+/F1 10 Tf
+54.0 721.0 Td
+(responsabilidades:) Tj
+-54.0 -721.0 Td
+/F1 10 Tf
+54.0 703.0 Td
+(Reinforcement_learning_2/) Tj
+-54.0 -703.0 Td
+/F1 10 Tf
+54.0 685.0 Td
+(??? envs/) Tj
+-54.0 -685.0 Td
+/F1 10 Tf
+54.0 667.0 Td
+(? ??? traffic_grid_env.py # MultiIntersectionEnv: 144-dim obs, Poisson, min-green) Tj
+-54.0 -667.0 Td
+/F1 10 Tf
+54.0 649.0 Td
+(? ??? sumo_adapter.py # Adaptador opcional para simulador SUMO) Tj
+-54.0 -649.0 Td
+/F1 10 Tf
+54.0 631.0 Td
+(??? models/) Tj
+-54.0 -631.0 Td
+/F1 10 Tf
+54.0 613.0 Td
+(? ??? actor_critic.py # SharedActorCritic: tronco + 16 actores + crtico) Tj
+-54.0 -613.0 Td
+/F1 10 Tf
+54.0 595.0 Td
+(??? algorithms/) Tj
+-54.0 -595.0 Td
+/F1 10 Tf
+54.0 577.0 Td
+(? ??? rollout_buffer.py # RolloutBuffer: GAE y n-step returns) Tj
+-54.0 -577.0 Td
+/F1 10 Tf
+54.0 559.0 Td
+(? ??? a2c.py # A2CTrainer: baseline Fase 2) Tj
+-54.0 -559.0 Td
+/F1 10 Tf
+54.0 541.0 Td
+(? ??? ppo.py # PPOTrainer: PPO-GAE v2 fixed, Fases 3+5) Tj
+-54.0 -541.0 Td
+/F1 10 Tf
+54.0 523.0 Td
+(??? utils/) Tj
+-54.0 -523.0 Td
+/F1 10 Tf
+54.0 505.0 Td
+(? ??? curriculum.py # CurriculumScheduler: 3 etapas de demanda) Tj
+-54.0 -505.0 Td
+/F1 10 Tf
+54.0 487.0 Td
+(? ??? running_stats.py # RunningMeanStd: normalizacin online \(Welford\)) Tj
+-54.0 -487.0 Td
+/F1 10 Tf
+54.0 469.0 Td
+(? ??? logger.py # MetricLogger: TensorBoard + matplotlib) Tj
+-54.0 -469.0 Td
+/F1 10 Tf
+54.0 451.0 Td
+(??? train_a2c.py # Entrada Fase 2: entrenamiento A2C) Tj
+-54.0 -451.0 Td
+/F1 10 Tf
+54.0 433.0 Td
+(??? train_ppo.py # Entrada Fases 3+5: entrenamiento PPO \(-/-curriculum\)) Tj
+-54.0 -433.0 Td
+/F1 10 Tf
+54.0 415.0 Td
+(??? evaluate.py # Entrada Fase 4: evaluacin multi-semilla) Tj
+-54.0 -415.0 Td
+/F1 10 Tf
+54.0 397.0 Td
+(??? sweep.py # Entrada Fase 4: barrido de hiperparmetros) Tj
+-54.0 -397.0 Td
+/F1 10 Tf
+54.0 379.0 Td
+(??? tp_final_notebook.ipynb # Notebook: todas las fases integradas) Tj
+-54.0 -379.0 Td
+/F1 10 Tf
+54.0 361.0 Td
+(??? results/ # Grficas, tablas, TensorBoard logs, history.npy) Tj
+-54.0 -361.0 Td
+/F1 10 Tf
+54.0 343.0 Td
+(??? checkpoints/ # Modelos guardados \(.pt\) + TorchScript \(.pt scripted\)) Tj
+-54.0 -343.0 Td
+/F1 12 Tf
+54.0 325.0 Td
+(7.2 Mdulos Clave) Tj
+-54.0 -325.0 Td
+/F1 10 Tf
+54.0 305.0 Td
+(RolloutBuffer \(algorithms/rollout_buffer.py\): almacena las transiciones \(obs, actions, rewards,) Tj
+-54.0 -305.0 Td
+/F1 10 Tf
+54.0 291.0 Td
+(dones, values, log_probs\) recolectadas durante el rollout. Implementa) Tj
+-54.0 -291.0 Td
+/F1 10 Tf
+54.0 277.0 Td
+(compute_returns_and_advantages\(\) con dos modos: GAE para PPO y retornos de n pasos para A2C. La) Tj
+-54.0 -277.0 Td
+/F1 10 Tf
+54.0 263.0 Td
+(interfaz es uniforme para ambos entrenadores.) Tj
+-54.0 -263.0 Td
+/F1 10 Tf
+54.0 245.0 Td
+(RunningMeanStd \(utils/running_stats.py\): normalizacin online de recompensas usando el algoritmo) Tj
+-54.0 -245.0 Td
+/F1 10 Tf
+54.0 231.0 Td
+(de Welford para estabilidad numrica. Mantiene media y varianza running sin necesidad de) Tj
+-54.0 -231.0 Td
+/F1 10 Tf
+54.0 217.0 Td
+(almacenar el historial completo. Se serializa junto con el modelo para persistencia correcta) Tj
+-54.0 -217.0 Td
+/F1 10 Tf
+54.0 203.0 Td
+(entre sesiones de entrenamiento.) Tj
+-54.0 -203.0 Td
+/F1 10 Tf
+54.0 185.0 Td
+(MetricLogger \(utils/logger.py\): escribe mtricas a TensorBoard via SummaryWriter y produce) Tj
+-54.0 -185.0 Td
+/F1 10 Tf
+54.0 171.0 Td
+(grficas matplotlib de mltiples paneles al final del entrenamiento. Desacopla la lgica de) Tj
+-54.0 -171.0 Td
+/F1 10 Tf
+54.0 157.0 Td
+(monitoreo de los entrenadores.) Tj
+-54.0 -157.0 Td
+/F1 12 Tf
+54.0 139.0 Td
+(7.3 Reproducibilidad y Semillas) Tj
+-54.0 -139.0 Td
+/F1 10 Tf
+54.0 119.0 Td
+(El proyecto garantiza reproducibilidad mediante semillas controladas en todos los niveles:) Tj
+-54.0 -119.0 Td
+/F1 10 Tf
+54.0 105.0 Td
+(torch.manual_seed\(\), numpy.random.seed\(\) y semillas individuales por instancia de entorno en el) Tj
+-54.0 -105.0 Td
+/F1 10 Tf
+54.0 91.0 Td
+(VecEnv. Los resultados reportados fueron obtenidos con seed=0 para entrenamiento y seeds 0-4 para) Tj
+-54.0 -91.0 Td
+/F1 10 Tf
+54.0 77.0 Td
+(evaluacin.) Tj
+-54.0 -77.0 Td
+ET
+endstream
+endobj
+38 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 39 0 R >>
+endobj
+39 0 obj
+<< /Length 1875 >>
+stream
+BT
+/F1 10 Tf
+54.0 788.0 Td
+(# Reproducibilidad completa) Tj
+-54.0 -788.0 Td
+/F1 10 Tf
+54.0 770.0 Td
+(torch.manual_seed\(seed\)) Tj
+-54.0 -770.0 Td
+/F1 10 Tf
+54.0 752.0 Td
+(np.random.seed\(seed\)) Tj
+-54.0 -752.0 Td
+/F1 10 Tf
+54.0 734.0 Td
+(envs = make_vec_env\(n_envs=16, base_seed=seed\) # seeds: seed, seed+1, ..., seed+15) Tj
+-54.0 -734.0 Td
+/F1 10 Tf
+54.0 716.0 Td
+(strut) Tj
+-54.0 -716.0 Td
+/F1 10 Tf
+54.0 698.0 Td
+(# Exportacin TorchScript para inferencia reproducible) Tj
+-54.0 -698.0 Td
+/F1 10 Tf
+54.0 680.0 Td
+(scripted = torch.jit.script\(model\)) Tj
+-54.0 -680.0 Td
+/F1 10 Tf
+54.0 662.0 Td
+(torch.jit.save\(scripted, "checkpoints/ppo/policy_scripted.pt"\)) Tj
+-54.0 -662.0 Td
+/F1 12 Tf
+54.0 644.0 Td
+(7.4 Comandos de Ejecucin) Tj
+-54.0 -644.0 Td
+/F1 10 Tf
+54.0 624.0 Td
+(# Fase 2: A2C baseline) Tj
+-54.0 -624.0 Td
+/F1 10 Tf
+54.0 606.0 Td
+(python train_a2c.py -/-n_updates 200 -/-n_steps 128 -/-n_envs 16) Tj
+-54.0 -606.0 Td
+/F1 10 Tf
+54.0 588.0 Td
+(strut) Tj
+-54.0 -588.0 Td
+/F1 10 Tf
+54.0 570.0 Td
+(# Fase 3: PPO-GAE con todas las mejoras) Tj
+-54.0 -570.0 Td
+/F1 10 Tf
+54.0 552.0 Td
+(python train_ppo.py -/-n_updates 500 -/-seed 0) Tj
+-54.0 -552.0 Td
+/F1 10 Tf
+54.0 534.0 Td
+(strut) Tj
+-54.0 -534.0 Td
+/F1 10 Tf
+54.0 516.0 Td
+(# Fase 3+5: PPO con curriculum learning) Tj
+-54.0 -516.0 Td
+/F1 10 Tf
+54.0 498.0 Td
+(python train_ppo.py -/-n_updates 500 -/-curriculum -/-seed 0) Tj
+-54.0 -498.0 Td
+/F1 10 Tf
+54.0 480.0 Td
+(strut) Tj
+-54.0 -480.0 Td
+/F1 10 Tf
+54.0 462.0 Td
+(# Fase 4: evaluacin multi-semilla contra 5 baselines) Tj
+-54.0 -462.0 Td
+/F1 10 Tf
+54.0 444.0 Td
+(python evaluate.py -/-n_seeds 5 -/-n_eval_episodes 20) Tj
+-54.0 -444.0 Td
+/F1 10 Tf
+54.0 426.0 Td
+(strut) Tj
+-54.0 -426.0 Td
+/F1 10 Tf
+54.0 408.0 Td
+(# Fase 4: barrido de hiperparmetros) Tj
+-54.0 -408.0 Td
+/F1 10 Tf
+54.0 390.0 Td
+(python sweep.py -/-n_updates_sweep 100) Tj
+-54.0 -390.0 Td
+ET
+endstream
+endobj
+40 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 41 0 R >>
+endobj
+41 0 obj
+<< /Length 4402 >>
+stream
+BT
+/F1 16 Tf
+54.0 788.0 Td
+(Conclusiones, Limitaciones y Trabajo Futuro) Tj
+-54.0 -788.0 Td
+/F1 10 Tf
+54.0 755.0 Td
+(El desarrollo de este trabajo permiti implementar, comparar y analizar en profundidad dos) Tj
+-54.0 -755.0 Td
+/F1 10 Tf
+54.0 741.0 Td
+(algoritmos Actor-Critic de Policy Gradient sobre un problema de control de trfico multiagente.) Tj
+-54.0 -741.0 Td
+/F1 10 Tf
+54.0 727.0 Td
+(Las conclusiones ms relevantes son:) Tj
+-54.0 -727.0 Td
+/F1 10 Tf
+64.0 709.0 Td
+() Tj
+-64.0 -709.0 Td
+/F1 10 Tf
+54.0 691.0 Td
+(PPO-GAE demuestra ser claramente superior a A2C en este dominio: logra reward medio de -534.55) Tj
+-54.0 -691.0 Td
+/F1 10 Tf
+54.0 677.0 Td
+(frente a -2539.90 de A2C, siendo el nico agente RL entrenado que supera a todas las heursticas.) Tj
+-54.0 -677.0 Td
+/F1 10 Tf
+64.0 659.0 Td
+() Tj
+-64.0 -659.0 Td
+/F1 10 Tf
+54.0 641.0 Td
+(El clipping PPO es la mejora ms crtica: sin l, A2C colapsa prematuramente en un espacio de) Tj
+-54.0 -641.0 Td
+/F1 10 Tf
+54.0 627.0 Td
+(accin 4? dimensional, confirmando los resultados tericos de Schulman et al.~\(2017\).) Tj
+-54.0 -627.0 Td
+/F1 10 Tf
+64.0 609.0 Td
+() Tj
+-64.0 -609.0 Td
+/F1 10 Tf
+54.0 591.0 Td
+(GAE reduce efectivamente la varianza: la stabilidad en evaluacin \(std = 5.32 vs 303.62 de A2C\)) Tj
+-54.0 -591.0 Td
+/F1 10 Tf
+54.0 577.0 Td
+(valida empricamente la ventaja de la estimacin exponencialmente ponderada sobre retornos de n) Tj
+-54.0 -577.0 Td
+/F1 10 Tf
+54.0 563.0 Td
+(pasos.) Tj
+-54.0 -563.0 Td
+/F1 10 Tf
+64.0 545.0 Td
+() Tj
+-64.0 -545.0 Td
+/F1 10 Tf
+54.0 527.0 Td
+(El curriculum learning es fundamental para el cold-start: sin escala gradual de demanda, el) Tj
+-54.0 -527.0 Td
+/F1 10 Tf
+54.0 513.0 Td
+(agente tarda significativamente ms en descubrir seales de recompensa informativas en las etapas) Tj
+-54.0 -513.0 Td
+/F1 10 Tf
+54.0 499.0 Td
+(iniciales.) Tj
+-54.0 -499.0 Td
+/F1 10 Tf
+64.0 481.0 Td
+() Tj
+-64.0 -481.0 Td
+/F1 10 Tf
+54.0 463.0 Td
+(La normalizacin de rewards online es ms compleja de lo esperado: los tres bugs encontrados en) Tj
+-54.0 -463.0 Td
+/F1 10 Tf
+54.0 449.0 Td
+(ppo_v1 \(F1, F2, F3\) evidencian que la persistencia correcta del RunningMeanStd es un detalle de) Tj
+-54.0 -449.0 Td
+/F1 10 Tf
+54.0 435.0 Td
+(implementacin crtico.) Tj
+-54.0 -435.0 Td
+/F1 10 Tf
+64.0 417.0 Td
+() Tj
+-64.0 -417.0 Td
+/F1 10 Tf
+54.0 399.0 Td
+(Una red neuronal de textasciitilde180K parmetros es suficiente para este problema: el tronco) Tj
+-54.0 -399.0 Td
+/F1 10 Tf
+54.0 385.0 Td
+(compartido con 16 cabezas independientes captura las dependencias espaciales de la grilla sin) Tj
+-54.0 -385.0 Td
+/F1 10 Tf
+54.0 371.0 Td
+(requerir arquitecturas ms complejas.) Tj
+-54.0 -371.0 Td
+/F1 12 Tf
+54.0 353.0 Td
+(8.1 Limitaciones del Trabajo) Tj
+-54.0 -353.0 Td
+/F1 10 Tf
+54.0 333.0 Td
+(Si bien los resultados son slidos desde el punto de vista del RL aplicado, existen limitaciones) Tj
+-54.0 -333.0 Td
+/F1 10 Tf
+54.0 319.0 Td
+(que conviene explicitar:) Tj
+-54.0 -319.0 Td
+/F1 10 Tf
+64.0 301.0 Td
+() Tj
+-64.0 -301.0 Td
+/F1 10 Tf
+54.0 283.0 Td
+(El entorno es una simulacin simplificada: la dinmica de Poisson independiente por carril no) Tj
+-54.0 -283.0 Td
+/F1 10 Tf
+54.0 269.0 Td
+(captura correlaciones espaciales reales entre intersecciones adyacentes como s lo hara SUMO.) Tj
+-54.0 -269.0 Td
+/F1 10 Tf
+64.0 251.0 Td
+() Tj
+-64.0 -251.0 Td
+/F1 10 Tf
+54.0 233.0 Td
+(La evaluacin se realiz sobre el mismo entorno de entrenamiento: no se midi generalizacin a) Tj
+-54.0 -233.0 Td
+/F1 10 Tf
+54.0 219.0 Td
+(patrones de demanda distintos a los vistos durante el entrenamiento.) Tj
+-54.0 -219.0 Td
+/F1 10 Tf
+64.0 201.0 Td
+() Tj
+-64.0 -201.0 Td
+/F1 10 Tf
+54.0 183.0 Td
+(A2C podra beneficiarse de ms tiempo de entrenamiento: el baseline se entren con 200 updates) Tj
+-54.0 -183.0 Td
+/F1 10 Tf
+54.0 169.0 Td
+(mientras PPO us 500; una comparacin con el mismo nmero de steps sera ms justa.) Tj
+-54.0 -169.0 Td
+/F1 10 Tf
+64.0 151.0 Td
+() Tj
+-64.0 -151.0 Td
+/F1 10 Tf
+54.0 133.0 Td
+(La arquitectura centralizada tiene limitaciones de escalabilidad: un agente que controla las 16) Tj
+-54.0 -133.0 Td
+/F1 10 Tf
+54.0 119.0 Td
+(intersecciones simultneamente no escala a grillas ms grandes sin rediseo de la red.) Tj
+-54.0 -119.0 Td
+/F1 12 Tf
+54.0 101.0 Td
+(8.2 Trabajo Futuro) Tj
+-54.0 -101.0 Td
+/F1 10 Tf
+54.0 81.0 Td
+(Como trabajo futuro se proponen las siguientes lneas de desarrollo:) Tj
+-54.0 -81.0 Td
+ET
+endstream
+endobj
+42 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 43 0 R >>
+endobj
+43 0 obj
+<< /Length 1080 >>
+stream
+BT
+/F1 10 Tf
+64.0 788.0 Td
+() Tj
+-64.0 -788.0 Td
+/F1 10 Tf
+54.0 770.0 Td
+(Implementar SAC \(Soft Actor-Critic\) o TD3 para comparar enfoques off-policy vs on-policy en el) Tj
+-54.0 -770.0 Td
+/F1 10 Tf
+54.0 756.0 Td
+(mismo entorno.) Tj
+-54.0 -756.0 Td
+/F1 10 Tf
+64.0 738.0 Td
+() Tj
+-64.0 -738.0 Td
+/F1 10 Tf
+54.0 720.0 Td
+(Explorar arquitecturas de polticas descentralizadas \(MAPPO, QMIX\) donde cada interseccin tenga) Tj
+-54.0 -720.0 Td
+/F1 10 Tf
+54.0 706.0 Td
+(su propio actor con comunicacin limitada.) Tj
+-54.0 -706.0 Td
+/F1 10 Tf
+64.0 688.0 Td
+() Tj
+-64.0 -688.0 Td
+/F1 10 Tf
+54.0 670.0 Td
+(Integrar SUMO como entorno de evaluacin final para validar la transferencia de la poltica) Tj
+-54.0 -670.0 Td
+/F1 10 Tf
+54.0 656.0 Td
+(aprendida a una simulacin ms realista.) Tj
+-54.0 -656.0 Td
+/F1 10 Tf
+64.0 638.0 Td
+() Tj
+-64.0 -638.0 Td
+/F1 10 Tf
+54.0 620.0 Td
+(Aplicar Prioritized Experience Replay y Double-Q correction para reducir la sobreestimacin) Tj
+-54.0 -620.0 Td
+/F1 10 Tf
+54.0 606.0 Td
+(observada en algunas configuraciones del sweep.) Tj
+-54.0 -606.0 Td
+ET
+endstream
+endobj
+44 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 45 0 R >>
+endobj
+45 0 obj
+<< /Length 1867 >>
+stream
+BT
+/F1 16 Tf
+54.0 788.0 Td
+(Referencias) Tj
+-54.0 -788.0 Td
+/F1 10 Tf
+54.0 755.0 Td
+(1. Schulman, J., Wolski, F., Dhariwal, P., Radford, A., | Klimov, O. \(2017\). Proximal Policy) Tj
+-54.0 -755.0 Td
+/F1 10 Tf
+54.0 741.0 Td
+(Optimization Algorithms. arXiv:1707.06347.) Tj
+-54.0 -741.0 Td
+/F1 10 Tf
+54.0 723.0 Td
+(2. Schulman, J., Moritz, P., Levine, S., Jordan, M., | Abbeel, P. \(2015\). High-Dimensional) Tj
+-54.0 -723.0 Td
+/F1 10 Tf
+54.0 709.0 Td
+(Continuous Control Using Generalized Advantage Estimation. arXiv:1506.02438.) Tj
+-54.0 -709.0 Td
+/F1 10 Tf
+54.0 691.0 Td
+(3. Mnih, V. et al.~\(2016\). Asynchronous Methods for Deep Reinforcement Learning. ICML 2016.) Tj
+-54.0 -691.0 Td
+/F1 10 Tf
+54.0 673.0 Td
+(4. Sutton, R. S., | Barto, A. G. \(2018\). Reinforcement Learning: An Introduction \(2nd ed.\). MIT) Tj
+-54.0 -673.0 Td
+/F1 10 Tf
+54.0 659.0 Td
+(Press.) Tj
+-54.0 -659.0 Td
+/F1 10 Tf
+54.0 641.0 Td
+(5. Farama Foundation. \(2023\). Gymnasium Documentation. https://gymnasium.farama.org/) Tj
+-54.0 -641.0 Td
+/F1 10 Tf
+54.0 623.0 Td
+(6. Paszke, A. et al.~\(2019\). PyTorch: An Imperative Style, High-Performance Deep Learning) Tj
+-54.0 -623.0 Td
+/F1 10 Tf
+54.0 609.0 Td
+(Library. NeurIPS 2019.) Tj
+-54.0 -609.0 Td
+/F1 10 Tf
+54.0 591.0 Td
+(7. Khan, F. \(2023\). All RL Algorithms  A2C Reference Implementation. GitHub: FareedKhan-dev/all-) Tj
+-54.0 -591.0 Td
+/F1 10 Tf
+54.0 577.0 Td
+(rl-algorithms.) Tj
+-54.0 -577.0 Td
+/F1 10 Tf
+54.0 559.0 Td
+(8. Wei, H., et al.~\(2019\). IntelliLight: A Reinforcement Learning Approach for Intelligent) Tj
+-54.0 -559.0 Td
+/F1 10 Tf
+54.0 545.0 Td
+(Traffic Light Control. KDD 2018.) Tj
+-54.0 -545.0 Td
+/F1 10 Tf
+54.0 527.0 Td
+(9. Welford, B. P. \(1962\). Note on a method for calculating corrected sums of squares and) Tj
+-54.0 -527.0 Td
+/F1 10 Tf
+54.0 513.0 Td
+(products. Technometrics, 4\(3\), 419-420.) Tj
+-54.0 -513.0 Td
+ET
+endstream
+endobj
+46 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 47 0 R >>
+endobj
+47 0 obj
+<< /Length 881 >>
+stream
+BT
+/F1 16 Tf
+54.0 788.0 Td
+(Bibliografa \(archivo referencias.bib\)) Tj
+-54.0 -788.0 Td
+/F1 10 Tf
+54.0 755.0 Td
+(author = Schulman, John and others) Tj
+-54.0 -755.0 Td
+/F1 10 Tf
+54.0 737.0 Td
+(title = High-Dimensional Continuous Control Using Generalized Advantage Estimation) Tj
+-54.0 -737.0 Td
+/F1 10 Tf
+54.0 719.0 Td
+(year = 2015) Tj
+-54.0 -719.0 Td
+/F1 10 Tf
+54.0 701.0 Td
+(author = Schulman, John and others) Tj
+-54.0 -701.0 Td
+/F1 10 Tf
+54.0 683.0 Td
+(title = Proximal Policy Optimization Algorithms) Tj
+-54.0 -683.0 Td
+/F1 10 Tf
+54.0 665.0 Td
+(year = 2017) Tj
+-54.0 -665.0 Td
+/F1 10 Tf
+54.0 647.0 Td
+(author = Sutton, Richard and Barto, Andrew) Tj
+-54.0 -647.0 Td
+/F1 10 Tf
+54.0 629.0 Td
+(title = Reinforcement Learning: An Introduction) Tj
+-54.0 -629.0 Td
+/F1 10 Tf
+54.0 611.0 Td
+(edition = 2) Tj
+-54.0 -611.0 Td
+/F1 10 Tf
+54.0 593.0 Td
+(year = 2018) Tj
+-54.0 -593.0 Td
+ET
+endstream
+endobj
+xref
+0 48
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000267 00000 n 
+0000000364 00000 n 
+0000000490 00000 n 
+0000001252 00000 n 
+0000001378 00000 n 
+0000002197 00000 n 
+0000002323 00000 n 
+0000007161 00000 n 
+0000007289 00000 n 
+0000013122 00000 n 
+0000013250 00000 n 
+0000014392 00000 n 
+0000014520 00000 n 
+0000018893 00000 n 
+0000019021 00000 n 
+0000022804 00000 n 
+0000022932 00000 n 
+0000026943 00000 n 
+0000027071 00000 n 
+0000029171 00000 n 
+0000029299 00000 n 
+0000032484 00000 n 
+0000032612 00000 n 
+0000035923 00000 n 
+0000036051 00000 n 
+0000040401 00000 n 
+0000040529 00000 n 
+0000044001 00000 n 
+0000044129 00000 n 
+0000047825 00000 n 
+0000047953 00000 n 
+0000052415 00000 n 
+0000052543 00000 n 
+0000056080 00000 n 
+0000056208 00000 n 
+0000060601 00000 n 
+0000060729 00000 n 
+0000062657 00000 n 
+0000062785 00000 n 
+0000067240 00000 n 
+0000067368 00000 n 
+0000068501 00000 n 
+0000068629 00000 n 
+0000070549 00000 n 
+0000070677 00000 n 
+trailer
+<< /Size 48 /Root 1 0 R >>
+startxref
+71610
+%%EOF
